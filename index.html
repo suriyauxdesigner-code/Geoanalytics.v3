@@ -1380,16 +1380,26 @@ class Component extends DCLogic {
     const catL=this.state.catMapLayer;
     const catBrands=catL&&this.data.BRAND_CATS?Object.keys(this.data.BRAND_CATS).filter(b=>this.data.BRAND_CATS[b]===catL):null;
     if(!rid&&!bf&&!catBrands){
+      // \u2500\u2500 TIER 1: UAE overview \u2014 one pin per emirate \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
       if(map.hasLayer(this.cluster))map.removeLayer(this.cluster);
       if(isHeat&&L.heatLayer){const max=Math.max(1,...this.data.allStores.map(s=>this.metricOf(s)));this.heat=L.heatLayer(this.data.allStores.map(s=>[s.lat,s.lng,this.metricOf(s)/max]),{radius:34,blur:26,maxZoom:13,minOpacity:.32,gradient:this.heatGrad()}).addTo(map);}
-      else{const max=Math.max(...regions.map(r=>this.metricOf(r)));regions.forEach(r=>{const t=this.metricOf(r)/max;const rad=13+30*Math.sqrt(t);const mk=L.circleMarker([r.lat,r.lng],{radius:rad,weight:2,color:'rgb('+Math.round(cr*0.7)+','+Math.round(cg*0.6)+','+Math.round(cb*0.6)+')',fillColor:'rgb('+cr+','+cg+','+cb+')',fillOpacity:0.30+0.5*t});mk.bindTooltip('<b>'+r.name+'</b><br>'+this.aed(r.revenue)+' \u00b7 Opp '+r.oppScore+'/100',{className:'lune-tt',direction:'top',offset:[0,-4]});mk.on('click',()=>this.selectRegion(r.id));mk.on('mouseover',function(){this.setStyle({weight:3});});mk.on('mouseout',function(){this.setStyle({weight:2});});this.bubbleLayer.addLayer(mk);});}
-      if(fly)this.doFly(L.latLngBounds(regions.map(r=>[r.lat,r.lng])).pad(0.22),11.5);
+      else{const sz=36;regions.forEach(r=>{const pinHtml='<div style="display:flex;flex-direction:column;align-items:center;cursor:pointer;"><div style="position:relative;width:'+sz+'px;height:'+Math.round(sz*1.3)+'px;filter:drop-shadow(0 3px 7px rgba(8,30,24,.35));"><div style="width:'+sz+'px;height:'+sz+'px;background:#147A4F;border:2.5px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);position:absolute;"></div></div><div style="font-size:10px;font-weight:700;color:#1A1A1A;white-space:nowrap;background:rgba(255,255,255,0.94);padding:2px 7px;border-radius:4px;box-shadow:0 1px 5px rgba(0,0,0,.13);margin-top:-2px;">'+r.name+'</div></div>';const icon=L.divIcon({className:'lune-emirate-pin',html:pinHtml,iconSize:[80,Math.round(sz*1.3)+20],iconAnchor:[40,Math.round(sz*1.3)],popupAnchor:[0,-Math.round(sz*1.3)-4]});const mk=L.marker([r.lat,r.lng],{icon});mk.bindTooltip('<b>'+r.name+'</b><br>'+this.aed(r.revenue)+' \u00b7 Opp '+r.oppScore+'/100',{className:'lune-tt',direction:'top',offset:[0,-Math.round(sz*1.3)-4]});mk.on('click',()=>this.selectRegion(r.id));this.bubbleLayer.addLayer(mk);});}
+      if(fly)this.doFly(L.latLngBounds(regions.map(r=>[r.lat,r.lng])).pad(0.25),8);
     } else {
       let pins=rid?this.data.regionById[rid].stores:this.data.allStores;if(bf)pins=pins.filter(s=>s.brand===bf);if(catBrands)pins=pins.filter(s=>catBrands.includes(s.brand));
-      if(!map.hasLayer(this.cluster))map.addLayer(this.cluster);
-      if(isHeat&&L.heatLayer&&pins.length){const max=Math.max(1,...pins.map(s=>this.metricOf(s)));this.heat=L.heatLayer(pins.map(s=>[s.lat,s.lng,this.metricOf(s)/max]),{radius:40,blur:30,maxZoom:16,minOpacity:.34,gradient:this.heatGrad()}).addTo(map);}
-      pins.forEach(s=>{const sel=s.id===this.state.storeId;const sz=sel?42:31;const html='<div style="position:relative;width:'+sz+'px;height:'+Math.round(sz*1.32)+'px;filter:drop-shadow(0 3px 5px rgba(8,30,24,.28));"><div style="width:'+sz+'px;height:'+sz+'px;background:'+s.color+';border:'+(sel?'3px solid #06332A':'2.5px solid #fff')+';border-radius:50% 50% 50% 0;transform:rotate(-45deg);position:absolute;left:0;top:0;"></div><div style="position:absolute;left:0;top:0;width:'+sz+'px;height:'+sz+'px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:'+(sel?14:11)+'px;font-family:Hanken Grotesk,sans-serif;">'+s.init+'</div></div>';const icon=L.divIcon({className:'lune-pin',html,iconSize:[sz,Math.round(sz*1.32)],iconAnchor:[sz/2,sz],popupAnchor:[0,-sz]});const mk=L.marker([s.lat,s.lng],{icon,zIndexOffset:sel?1000:0});mk.bindTooltip('<b>'+s.brand+'</b> \u00b7 '+s.location+'<br>'+s.regionName+' \u00b7 '+this.aed(s.revenue),{className:'lune-tt',direction:'top',offset:[0,-sz-2]});mk.on('click',()=>this.selectStore(s.id));this.storeLayer.addLayer(mk);});
-      if(fly&&pins.length)this.doFly(L.latLngBounds(pins.map(s=>[s.lat,s.lng])).pad(0.4),(bf&&!rid)?13:14.5);
+      if(rid&&!bf&&!catBrands&&!isHeat){
+        // \u2500\u2500 TIER 2: emirate selected, no filter \u2014 volume circles per store \u2500\u2500
+        if(map.hasLayer(this.cluster))map.removeLayer(this.cluster);
+        const max=Math.max(1,...pins.map(s=>this.metricOf(s)));
+        pins.forEach(s=>{const t=this.metricOf(s)/max;const rad=9+26*Math.sqrt(t);const mk=L.circleMarker([s.lat,s.lng],{radius:rad,weight:2,color:'rgb('+Math.round(cr*0.7)+','+Math.round(cg*0.6)+','+Math.round(cb*0.6)+')',fillColor:'rgb('+cr+','+cg+','+cb+')',fillOpacity:0.28+0.52*t});mk.bindTooltip('<b>'+s.brand+'</b> \u00b7 '+s.location+'<br>'+this.aed(s.revenue),{className:'lune-tt',direction:'top',offset:[0,-4]});mk.on('click',()=>this.selectStore(s.id));mk.on('mouseover',function(){this.setStyle({weight:3});});mk.on('mouseout',function(){this.setStyle({weight:2});});this.bubbleLayer.addLayer(mk);});
+        if(fly&&pins.length)this.doFly(L.latLngBounds(pins.map(s=>[s.lat,s.lng])).pad(0.35),12);
+      } else {
+        // \u2500\u2500 TIER 2b: brand/category filter \u2014 labelled store pins \u2500\u2500
+        if(!map.hasLayer(this.cluster))map.addLayer(this.cluster);
+        if(isHeat&&L.heatLayer&&pins.length){const max=Math.max(1,...pins.map(s=>this.metricOf(s)));this.heat=L.heatLayer(pins.map(s=>[s.lat,s.lng,this.metricOf(s)/max]),{radius:40,blur:30,maxZoom:16,minOpacity:.34,gradient:this.heatGrad()}).addTo(map);}
+        pins.forEach(s=>{const sel=s.id===this.state.storeId;const sz=sel?42:31;const html='<div style="position:relative;width:'+sz+'px;height:'+Math.round(sz*1.32)+'px;filter:drop-shadow(0 3px 5px rgba(8,30,24,.28));"><div style="width:'+sz+'px;height:'+sz+'px;background:'+s.color+';border:'+(sel?'3px solid #06332A':'2.5px solid #fff')+';border-radius:50% 50% 50% 0;transform:rotate(-45deg);position:absolute;left:0;top:0;"></div><div style="position:absolute;left:0;top:0;width:'+sz+'px;height:'+sz+'px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:'+(sel?14:11)+'px;font-family:Hanken Grotesk,sans-serif;">'+s.init+'</div></div>';const icon=L.divIcon({className:'lune-pin',html,iconSize:[sz,Math.round(sz*1.32)],iconAnchor:[sz/2,sz],popupAnchor:[0,-sz]});const mk=L.marker([s.lat,s.lng],{icon,zIndexOffset:sel?1000:0});mk.bindTooltip('<b>'+s.brand+'</b> \u00b7 '+s.location+'<br>'+s.regionName+' \u00b7 '+this.aed(s.revenue),{className:'lune-tt',direction:'top',offset:[0,-sz-2]});mk.on('click',()=>this.selectStore(s.id));this.storeLayer.addLayer(mk);});
+        if(fly&&pins.length)this.doFly(L.latLngBounds(pins.map(s=>[s.lat,s.lng])).pad(0.4),(bf&&!rid)?13:14.5);
+      }
     }
     setTimeout(()=>map.invalidateSize(),40);
   }
@@ -1442,7 +1452,7 @@ class Component extends DCLogic {
     const seg={rev:this.segV('revenue'),cust:this.segV('customers'),opp:this.segV('opportunity'),heat:this.segV('heatmap')};
     const viewLabel={revenue:'Revenue',customers:'Customer',opportunity:'Opportunity',heatmap:'Heatmap'}[S.view]||'Revenue';
     const mapTitle='UAE '+viewLabel+' Map';
-    const mapSub=region?('Exploring '+region.name+' \u2014 click a pin for store detail'):'Tap an emirate bubble or zoom in to explore stores';
+    const mapSub=region?('Exploring '+region.name+' \u2014 circles sized by '+viewLabel.toLowerCase()+', click to open store detail'):'Tap an emirate pin to zoom in and explore stores';
     const legendTitle=viewLabel+' intensity';
     const legendGrad=S.view==='customers'?'linear-gradient(90deg,#cdeae5,#147a6e)':S.view==='opportunity'?'linear-gradient(90deg,#fde8c4,#c07d1e)':'linear-gradient(90deg,#cfe9da,#0f6b46)';
 
