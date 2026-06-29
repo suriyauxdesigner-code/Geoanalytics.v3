@@ -153,8 +153,10 @@
             <span style="width:7px;height:7px;border-radius:50%;background:#1B8A5C;"></span>{{ panelTitle }}
             <sc-if value="{{ showCanReset }}" hint-placeholder-val="{{ false }}"><span onClick="{{ onCrumbDubai }}" style="cursor:pointer;color:#9AA0A6;margin-left:3px;border-left:1px solid #E8EBE9;padding-left:8px;font-weight:600;">↺ All UAE</span></sc-if>
           </div>
+          <!-- right-side panels column -->
+          <div style="position:absolute;top:14px;right:14px;z-index:600;width:268px;display:flex;flex-direction:column;gap:8px;">
           <!-- floating insights panel -->
-          <div style="position:absolute;top:14px;right:14px;z-index:600;width:268px;background:#fff;border:1px solid #E8EBE9;border-radius:14px;box-shadow:0 4px 20px rgba(8,30,24,.12);padding:16px;">
+          <div style="background:#fff;border:1px solid #E8EBE9;border-radius:14px;box-shadow:0 4px 20px rgba(8,30,24,.12);padding:16px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <div style="font-size:14px;font-weight:700;color:#1A1A1A;">{{ panelTitle }}</div>
               <div style="text-align:center;padding:4px 9px;border-radius:20px;background: {{ panelOppBg }};color: {{ panelOppFg }};font-size:12px;font-weight:700;">{{ panelOpp }}/100</div>
@@ -166,6 +168,27 @@
               <div style="background:#F5F6F5;border-radius:9px;padding:9px 11px;"><div style="font-size:10.5px;color:#9AA0A6;">Wallet Share</div><div style="font-size:14px;font-weight:700;margin-top:2px;color:#147A4F;">{{ panelWS }}</div></div>
             </div>
             <div style="margin-top:11px;padding-top:11px;border-top:1px solid #F0F1F0;font-size:11.5px;color:#5C6360;line-height:1.5;">{{ panelInsight }}</div>
+          </div>
+          <!-- top brands collapsible panel -->
+          <sc-if value="{{ isRegion }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#fff;border:1px solid #E8EBE9;border-radius:14px;box-shadow:0 4px 20px rgba(8,30,24,.12);overflow:hidden;">
+              <div onClick="{{ onToggleEmirBrands }}" style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;cursor:pointer;border-bottom:1px solid #F0F1F0;">
+                <div style="font-size:12.5px;font-weight:700;color:#1A1A1A;">Top Brands · {{ panelTitle }}</div>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="transform: {{ emirBrandsChevronRot }};transition:transform .2s;flex:none;"><path d="M4 6l4 4 4-4" stroke="#9AA0A6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <sc-if value="{{ emirBrandsOpen }}" hint-placeholder-val="{{ true }}">
+                <div style="padding:6px 8px;max-height:252px;overflow-y:auto;">
+                  <sc-for list="{{ topEmirBrands }}" as="b" hint-placeholder-count="6">
+                    <div onClick="{{ b.fn }}" style="display:flex;align-items:center;gap:9px;padding:8px 6px;border-radius:8px;cursor:pointer;" style-hover="background:#F5F6F5;">
+                      <div style="width:30px;height:30px;border-radius:50%;background: {{ b.color }};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;flex:none;">{{ b.init }}</div>
+                      <div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ b.name }}</div><div style="font-size:11px;color:#9AA0A6;">{{ b.outlets }} outlets · {{ b.share }}% share</div></div>
+                      <div style="font-size:12.5px;font-weight:700;color:#1A1A1A;flex:none;">{{ b.revenue }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
           </div>
           <!-- legend -->
           <div style="position:absolute;bottom:14px;left:14px;z-index:600;background:#fff;border:1px solid #E8EBE9;border-radius:10px;padding:9px 12px;box-shadow:0 2px 8px rgba(0,0,0,.07);">
@@ -1234,7 +1257,7 @@ class Component extends DCLogic {
       regionMenu:false,drawerTab:'overview',intelTab:'regions',brandSortTab:'revenue',
       brandModalOpen:false,brandModalTab:'overview',brandModalView:'brand',brandModalStore:null,
       catModalOpen:false,catModalName:null,catModalTab:'overview',catMapLayer:null,
-      workspace:'overview',tooltip:{vis:false,x:0,y:0,title:'',lines:[]},
+      emirBrandsOpen:true,workspace:'overview',tooltip:{vis:false,x:0,y:0,title:'',lines:[]},
     };
     this.mapReady=false;this._flyOnNextSync=false;this._programmatic=false;
   }
@@ -1388,10 +1411,9 @@ class Component extends DCLogic {
     } else {
       let pins=rid?this.data.regionById[rid].stores:this.data.allStores;if(bf)pins=pins.filter(s=>s.brand===bf);if(catBrands)pins=pins.filter(s=>catBrands.includes(s.brand));
       if(rid&&!bf&&!catBrands&&!isHeat){
-        // \u2500\u2500 TIER 2: emirate selected, no filter \u2014 volume circles per store \u2500\u2500
+        // \u2500\u2500 TIER 2: emirate selected, no filter \u2014 brand-coloured pins per store \u2500\u2500
         if(map.hasLayer(this.cluster))map.removeLayer(this.cluster);
-        const max=Math.max(1,...pins.map(s=>this.metricOf(s)));
-        pins.forEach(s=>{const t=this.metricOf(s)/max;const rad=9+26*Math.sqrt(t);const mk=L.circleMarker([s.lat,s.lng],{radius:rad,weight:2,color:'rgb('+Math.round(cr*0.7)+','+Math.round(cg*0.6)+','+Math.round(cb*0.6)+')',fillColor:'rgb('+cr+','+cg+','+cb+')',fillOpacity:0.28+0.52*t});mk.bindTooltip('<b>'+s.brand+'</b> \u00b7 '+s.location+'<br>'+this.aed(s.revenue),{className:'lune-tt',direction:'top',offset:[0,-4]});mk.on('click',()=>this.selectStore(s.id));mk.on('mouseover',function(){this.setStyle({weight:3});});mk.on('mouseout',function(){this.setStyle({weight:2});});this.bubbleLayer.addLayer(mk);});
+        pins.forEach(s=>{const sel=s.id===this.state.storeId;const sz=sel?38:28;const html='<div style="position:relative;width:'+sz+'px;height:'+Math.round(sz*1.32)+'px;filter:drop-shadow(0 2px 5px rgba(8,30,24,.25));"><div style="width:'+sz+'px;height:'+sz+'px;background:'+s.color+';border:'+(sel?'3px solid #06332A':'2px solid rgba(255,255,255,0.9)')+';border-radius:50% 50% 50% 0;transform:rotate(-45deg);position:absolute;left:0;top:0;"></div><div style="position:absolute;left:0;top:0;width:'+sz+'px;height:'+sz+'px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:'+(sel?13:10)+'px;font-family:Hanken Grotesk,sans-serif;">'+s.init+'</div></div>';const icon=L.divIcon({className:'lune-pin',html,iconSize:[sz,Math.round(sz*1.32)],iconAnchor:[sz/2,sz],popupAnchor:[0,-sz]});const mk=L.marker([s.lat,s.lng],{icon,zIndexOffset:sel?1000:0});mk.bindTooltip('<b>'+s.brand+'</b> \u00b7 '+s.location+'<br>'+this.aed(s.revenue),{className:'lune-tt',direction:'top',offset:[0,-sz-2]});mk.on('click',()=>this.selectStore(s.id));this.bubbleLayer.addLayer(mk);});
         if(fly&&pins.length)this.doFly(L.latLngBounds(pins.map(s=>[s.lat,s.lng])).pad(0.35),12);
       } else {
         // \u2500\u2500 TIER 2b: brand/category filter \u2014 labelled store pins \u2500\u2500
@@ -1429,6 +1451,7 @@ class Component extends DCLogic {
   setView(v){this.setState({view:v});}
   toggleRegionMenu(){this.setState({regionMenu:!this.state.regionMenu});}
   closeRegionMenu(){this.setState({regionMenu:false});}
+  onToggleEmirBrands(){this.setState({emirBrandsOpen:!this.state.emirBrandsOpen});}
   focusRegion(id){this._flyOnNextSync=true;this.setState({level:'region',regionId:id,storeId:null,regionMenu:false});}
   onCrumbDubai(){this._flyOnNextSync=true;this.setState({level:'uae',regionId:null,storeId:null,brandFilter:null,drawerOpen:false,drawerType:null,regionMenu:false});}
   onBackToDrawer(){this.setState({storeId:null,drawerType:this.state.storeBack==='brand'?'brand':'region',drawerTab:'overview'});}
@@ -1452,7 +1475,7 @@ class Component extends DCLogic {
     const seg={rev:this.segV('revenue'),cust:this.segV('customers'),opp:this.segV('opportunity'),heat:this.segV('heatmap')};
     const viewLabel={revenue:'Revenue',customers:'Customer',opportunity:'Opportunity',heatmap:'Heatmap'}[S.view]||'Revenue';
     const mapTitle='UAE '+viewLabel+' Map';
-    const mapSub=region?('Exploring '+region.name+' \u2014 circles sized by '+viewLabel.toLowerCase()+', click to open store detail'):'Tap an emirate pin to zoom in and explore stores';
+    const mapSub=region?('Exploring '+region.name+' \u2014 brand pins colour-coded by chain, click to open store detail'):'Tap an emirate pin to zoom in and explore stores';
     const legendTitle=viewLabel+' intensity';
     const legendGrad=S.view==='customers'?'linear-gradient(90deg,#cdeae5,#147a6e)':S.view==='opportunity'?'linear-gradient(90deg,#fde8c4,#c07d1e)':'linear-gradient(90deg,#cfe9da,#0f6b46)';
 
@@ -1461,6 +1484,8 @@ class Component extends DCLogic {
     const panelOS=this.oppStyle(panelOppRaw);
     const ai=region?D.aiInsights.find(i=>i.regionId===region.id):null;
     const panelInsight=ai?ai.desc.slice(0,90)+'…':'Zoom in or select a region to surface AI-powered insights.';
+    const topEmirBrands=(()=>{if(!region)return[];const bAgg={};region.stores.forEach(s=>{if(!bAgg[s.brand])bAgg[s.brand]={name:s.brand,color:s.color,init:s.init||s.brand[0],rev:0,cnt:0};const b=bAgg[s.brand];b.rev+=s.revenue;b.cnt++;});const total=region.stores.reduce((s,x)=>s+x.revenue,0)||1;return Object.values(bAgg).sort((a,b)=>b.rev-a.rev).slice(0,7).map(b=>({init:b.init,color:b.color,name:b.name,outlets:''+b.cnt,revenue:this.aedShort(b.rev),share:(b.rev/total*100).toFixed(0),fn:()=>this.openBrandModal(b.name)}));})();
+    const emirBrandsOpen=S.emirBrandsOpen!==false;
 
     // Region dropdown
     const regionsByRev=[...D.regions].sort((x,y)=>y.revenue-x.revenue);
@@ -1644,6 +1669,7 @@ class Component extends DCLogic {
       panelTitle:region?region.name:'UAE Overview',panelOpp:''+panelOppRaw,panelOppBg:panelOS.bg,panelOppFg:panelOS.fg,
       panelRev:this.aedShort(region?region.revenue:dubaiA.revenue),panelCust:this.num(region?region.customers:dubaiA.customers),
       panelStores:''+( region?region.stores.length:D.allStores.length ),panelWS:(region?(region.stores.reduce((s,x)=>s+x.walletShare,0)/region.stores.length).toFixed(0):avgWallet.toFixed(0))+'%',panelInsight,
+      topEmirBrands,emirBrandsOpen,onToggleEmirBrands:()=>this.onToggleEmirBrands(),emirBrandsChevronRot:emirBrandsOpen?'rotate(180deg)':'rotate(0deg)',
       intelTabs,intelIsRegions:S.intelTab==='regions',intelIsBrands:S.intelTab==='brands',intelIsStores:S.intelTab==='stores',regionRows,brandIntelRows,storeIntelRows,
       hourly,daily,peakTime,peakDay,custRepeat:Math.round(a.repeat)+'%',custWallet:avgWallet.toFixed(0)+'%',custVisits:(a.txns/a.customers).toFixed(1)+'\u00d7',custFootfall:this.num(a.customers),custNewPct:''+newPctN+'%',custRetPct:''+(100-newPctN)+'%',custNewBar:newPctN+'%',custRetBar:(100-newPctN)+'%',custSegments,
       aiInsights,
