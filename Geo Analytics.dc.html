@@ -532,6 +532,224 @@
     </div>
   </div>
 </div>
+
+  <!-- ===== BRAND MODAL ===== -->
+  <div onClick="{{ onCloseBrandModal }}" style="position:fixed;inset:0;background:rgba(8,30,24,.28);z-index:1450;opacity: {{ bm.opacity }};pointer-events: {{ bm.pe }};transition:opacity .25s;"></div>
+  <div style="position:fixed;inset:4%;z-index:1460;background:#fff;border-radius:20px;box-shadow:0 24px 80px rgba(8,30,24,.22);display:flex;flex-direction:column;opacity: {{ bm.opacity }};pointer-events: {{ bm.pe }};transform: {{ bmTransform }};transition:opacity .25s,transform .25s;overflow:hidden;">
+    <!-- header -->
+    <div style="display:flex;align-items:center;gap:14px;padding:18px 28px;border-bottom:1px solid #E8EBE9;flex:none;flex-wrap:wrap;">
+      <div style="width:52px;height:52px;border-radius:14px;background: {{ bm.brand.color }};display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;flex:none;">{{ bm.brand.init }}</div>
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
+          <span style="font-size:22px;font-weight:700;letter-spacing:-0.3px;">{{ bm.brand.name }}</span>
+          <sc-for list="{{ bm.brand.badges }}" as="bg" hint-placeholder-count="1">
+            <span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:20px;background: {{ bg.bg }};color: {{ bg.fg }};">{{ bg.label }}</span>
+          </sc-for>
+          <span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background: {{ bm.brand.oppBg }};color: {{ bm.brand.oppFg }};">Opp {{ bm.brand.opp }}/100</span>
+          <span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:#EBF5F0;color: {{ bm.brand.revGrowthColor }};">{{ bm.brand.revGrowth }}</span>
+        </div>
+        <div style="font-size:13px;color:#9AA0A6;margin-top:3px;">{{ bm.brand.outlets }} outlets · {{ bm.brand.regionsCovered }} emirates · {{ bm.brand.industry }}</div>
+      </div>
+      <span onClick="{{ onCloseBrandModal }}" style="cursor:pointer;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid #E8EBE9;" style-hover="background:#F5F6F5;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#73787E" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+    </div>
+    <!-- tabs -->
+    <div style="display:flex;gap:1px;padding:0 28px;border-bottom:1px solid #E8EBE9;flex:none;overflow-x:auto;">
+      <sc-for list="{{ bm.brandTabs }}" as="t" hint-placeholder-count="6">
+        <span onClick="{{ t.fn }}" style="padding:12px 16px;font-size:13.5px;font-weight:600;cursor:pointer;border-bottom:2.5px solid {{ t.border }};color: {{ t.fg }};white-space:nowrap;">{{ t.label }}</span>
+      </sc-for>
+    </div>
+    <!-- KPI strip -->
+    <div style="display:flex;gap:0;border-bottom:1px solid #E8EBE9;flex:none;overflow:hidden;">
+      <div style="flex:1;padding:12px 18px;border-right:1px solid #F0F1F0;"><div style="font-size:11px;color:#9AA0A6;">Revenue</div><div style="font-size:17px;font-weight:700;margin-top:2px;">{{ bm.brand.rev }}</div></div>
+      <div style="flex:1;padding:12px 18px;border-right:1px solid #F0F1F0;"><div style="font-size:11px;color:#9AA0A6;">Transactions</div><div style="font-size:17px;font-weight:700;margin-top:2px;">{{ bm.brand.txns }}</div></div>
+      <div style="flex:1;padding:12px 18px;border-right:1px solid #F0F1F0;"><div style="font-size:11px;color:#9AA0A6;">Customers</div><div style="font-size:17px;font-weight:700;margin-top:2px;">{{ bm.brand.customers }}</div></div>
+      <div style="flex:1;padding:12px 18px;border-right:1px solid #F0F1F0;"><div style="font-size:11px;color:#9AA0A6;">Avg Basket</div><div style="font-size:17px;font-weight:700;margin-top:2px;">{{ bm.brand.atv }}</div></div>
+      <div style="flex:1;padding:12px 18px;border-right:1px solid #F0F1F0;"><div style="font-size:11px;color:#9AA0A6;">Market Share</div><div style="font-size:17px;font-weight:700;margin-top:2px;">{{ bm.brand.share }}</div></div>
+      <div style="flex:1;padding:12px 18px;"><div style="font-size:11px;color:#9AA0A6;">Wallet Share</div><div style="font-size:17px;font-weight:700;margin-top:2px;color:#147A4F;">{{ bm.brand.wallet }}</div></div>
+    </div>
+    <!-- body -->
+    <div style="flex:1;overflow-y:auto;padding:24px 28px;">
+
+      <!-- OVERVIEW TAB -->
+      <sc-if value="{{ bm.isOverview }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+          <div>
+            <div style="background:#F5F6F5;border-radius:14px;padding:18px 20px;margin-bottom:16px;">
+              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#9AA0A6;margin-bottom:7px;">AI Performance Summary</div>
+              <div style="font-size:13.5px;color:#1A1A1A;line-height:1.65;">{{ bm.brand.execSummary }}</div>
+            </div>
+            <div style="border:1px solid #E8EBE9;border-radius:14px;padding:18px 20px;">
+              <div style="font-size:14px;font-weight:700;margin-bottom:14px;">Performance Signals</div>
+              <sc-for list="{{ bm.brand.drivers }}" as="d" hint-placeholder-count="5">
+                <div style="display:flex;align-items:flex-start;gap:9px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #F5F6F5;">
+                  <span style="font-size:14px;color: {{ d.symbolColor }};flex:none;margin-top:1px;">{{ d.symbol }}</span>
+                  <span style="font-size:13px;color:#3C4440;line-height:1.45;">{{ d.text }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div>
+            <div style="border:1px solid #E8EBE9;border-radius:14px;padding:18px 20px;margin-bottom:16px;">
+              <div style="font-size:14px;font-weight:700;margin-bottom:14px;">Revenue Trend</div>
+              <div style="position:relative;height:80px;width:100%;">
+                <svg width="100%" height="80" viewBox="0 0 320 80" preserveAspectRatio="none" style="position:absolute;inset:0;">
+                  <defs><linearGradient id="bmGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="{{ bm.brand.color }}" stop-opacity=".18"/><stop offset="100%" stop-color="{{ bm.brand.color }}" stop-opacity="0"/></linearGradient></defs>
+                  <path d="{{ bm.brand.area }}" fill="url(#bmGrad)"/>
+                  <path d="{{ bm.brand.line }}" fill="none" stroke="{{ bm.brand.color }}" stroke-width="2" stroke-linejoin="round"/>
+                  <sc-for list="{{ bm.brand.brandTrendPts }}" as="pt" hint-placeholder-count="12">
+                    <circle cx="{{ pt.cx }}" cy="{{ pt.cy }}" r="3.5" fill="{{ bm.brand.color }}" opacity="0.7" onClick="{{ pt.fn }}" onMouseLeave="{{ pt.fl }}" style="cursor:pointer;"/>
+                  </sc-for>
+                </svg>
+              </div>
+            </div>
+            <div style="border:1px solid #E8EBE9;border-radius:14px;padding:18px 20px;">
+              <div style="font-size:14px;font-weight:700;margin-bottom:14px;">Revenue per Outlet vs Benchmarks</div>
+              <sc-for list="{{ bm.brand.benchmarks }}" as="bk" hint-placeholder-count="4">
+                <div style="margin-bottom:11px;">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:12px;font-weight:600;color:#3C4440;">{{ bk.label }}</span><span style="font-size:12px;font-weight:700;color:#1A1A1A;">{{ bk.fmt }}</span></div>
+                  <div style="height:7px;background:#EEF0EE;border-radius:3px;overflow:hidden;"><div style="height:100%;border-radius:3px;background: {{ bk.color }};width: {{ bk.bw }};"></div></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- EMIRATES TAB -->
+      <sc-if value="{{ bm.isRegional }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:40px 2fr 0.6fr 1fr 1fr 80px;gap:10px;padding:9px 0;font-size:11px;color:#9AA0A6;font-weight:700;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #F0F1F0;">
+          <span>#</span><span>Emirate</span><span style="text-align:center;">Outlets</span><span style="text-align:right;">Revenue</span><span style="text-align:right;">Growth</span><span style="text-align:right;">Opp</span>
+        </div>
+        <sc-for list="{{ bm.brand.rbList }}" as="rb" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:40px 2fr 0.6fr 1fr 1fr 80px;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #F8F9F8;">
+            <span style="font-size:12px;color:#B7BDB9;font-weight:700;">{{ rb.rank }}</span>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <span style="font-size:13.5px;font-weight:700;">{{ rb.name }}</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <div style="height:5px;background:#EEF0EE;border-radius:3px;overflow:hidden;width:80px;"><div style="height:100%;border-radius:3px;background:#147A4F;width: {{ rb.barW }};"></div></div>
+                <span style="font-size:11px;color:#9AA0A6;">{{ rb.shareOfBrand }}% of brand</span>
+                <sc-if value="{{ rb.hasStatus }}" hint-placeholder-val="{{ false }}"><span style="font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px;background:#EBF5F0;color:#147A4F;">{{ rb.statusLabel }}</span></sc-if>
+              </div>
+            </div>
+            <span style="text-align:center;font-size:13px;font-weight:600;color:#3C4440;">{{ rb.storeCount }}</span>
+            <span style="text-align:right;font-size:13.5px;font-weight:700;">{{ rb.revFmt }}</span>
+            <span style="text-align:right;font-size:13px;font-weight:600;color: {{ rb.growthColor }};">{{ rb.growthFmt }}</span>
+            <span style="text-align:right;font-size:13.5px;font-weight:700;color: {{ rb.oppColor }};">{{ rb.opp }}<span style="font-size:10px;font-weight:400;color:#B7BDB9;">/100</span></span>
+          </div>
+        </sc-for>
+      </sc-if>
+
+      <!-- CUSTOMERS TAB -->
+      <sc-if value="{{ bm.isCustomers }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+          <div>
+            <div style="border:1px solid #E8EBE9;border-radius:14px;padding:18px 20px;margin-bottom:16px;">
+              <div style="font-size:14px;font-weight:700;margin-bottom:14px;">Customer Mix</div>
+              <div style="display:flex;gap:6px;height:12px;border-radius:6px;overflow:hidden;margin-bottom:12px;">
+                <div style="background:#147A4F;border-radius:6px 0 0 6px;width: {{ bm.brand.newBarB }};"></div>
+                <div style="background:#9AA0A6;border-radius:0 6px 6px 0;flex:1;"></div>
+              </div>
+              <div style="display:flex;gap:18px;">
+                <div><span style="display:inline-block;width:10px;height:10px;background:#147A4F;border-radius:2px;margin-right:5px;"></span><span style="font-size:12px;color:#5C6360;">New — {{ bm.brand.newPctB }}</span></div>
+                <div><span style="display:inline-block;width:10px;height:10px;background:#9AA0A6;border-radius:2px;margin-right:5px;"></span><span style="font-size:12px;color:#5C6360;">Returning — {{ bm.brand.retPctB }}</span></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+                <div style="background:#F5F6F5;border-radius:9px;padding:11px;"><div style="font-size:11px;color:#9AA0A6;">Repeat Rate</div><div style="font-size:18px;font-weight:700;color:#147A4F;margin-top:2px;">{{ bm.brand.repeat }}</div></div>
+                <div style="background:#F5F6F5;border-radius:9px;padding:11px;"><div style="font-size:11px;color:#9AA0A6;">Avg Visits</div><div style="font-size:18px;font-weight:700;margin-top:2px;">{{ bm.brand.visits }}</div></div>
+              </div>
+            </div>
+            <div style="border:1px solid #E8EBE9;border-radius:14px;padding:18px 20px;">
+              <div style="font-size:14px;font-weight:700;margin-bottom:4px;">Cross-Shopping Brands</div>
+              <div style="font-size:12px;color:#9AA0A6;margin-bottom:12px;">Customers who also visit</div>
+              <sc-for list="{{ bm.brand.crossShop }}" as="cs" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #F5F6F5;"><span style="font-size:13px;color:#3C4440;">{{ cs.name }}</span></div>
+              </sc-for>
+            </div>
+          </div>
+          <div>
+            <div style="border:1px solid #E8EBE9;border-radius:14px;padding:18px 20px;">
+              <div style="font-size:14px;font-weight:700;margin-bottom:14px;">Customer Segments</div>
+              <sc-for list="{{ bm.brand.segments }}" as="sg" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+                  <span style="width:88px;font-size:12px;color:#3C4440;flex:none;">{{ sg.name }}</span>
+                  <div style="flex:1;height:7px;background:#EEF0EE;border-radius:3px;overflow:hidden;"><div style="height:100%;border-radius:3px;background: {{ sg.color }};width: {{ sg.bw }};"></div></div>
+                  <span style="font-size:12px;font-weight:600;width:32px;text-align:right;">{{ sg.pct }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- CAMPAIGN HISTORY TAB -->
+      <sc-if value="{{ bm.isCampaign }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;">
+          <div style="background:#F5F6F5;border-radius:12px;padding:16px 18px;"><div style="font-size:11px;color:#9AA0A6;">Total Cashback Issued</div><div style="font-size:20px;font-weight:700;margin-top:4px;">{{ bm.brand.totalCashback }}</div></div>
+          <div style="background:#F5F6F5;border-radius:12px;padding:16px 18px;"><div style="font-size:11px;color:#9AA0A6;">Total Offers Activated</div><div style="font-size:20px;font-weight:700;margin-top:4px;">{{ bm.brand.totalOffers }}</div></div>
+        </div>
+        <div style="border:1px solid #E8EBE9;border-radius:14px;overflow:hidden;margin-bottom:18px;">
+          <div style="display:grid;grid-template-columns:2fr 1.2fr 0.8fr 0.8fr;gap:10px;padding:10px 18px;font-size:11px;color:#9AA0A6;font-weight:700;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #F0F1F0;">
+            <span>Campaign</span><span>Period</span><span style="text-align:right;">Uplift</span><span style="text-align:right;">ROI</span>
+          </div>
+          <sc-for list="{{ bm.brand.campHist }}" as="ch" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:2fr 1.2fr 0.8fr 0.8fr;gap:10px;align-items:center;padding:13px 18px;border-bottom:1px solid #F8F9F8;">
+              <span style="font-size:13.5px;font-weight:600;">{{ ch.name }}</span>
+              <span style="font-size:12.5px;color:#9AA0A6;">{{ ch.period }}</span>
+              <span style="text-align:right;font-size:13px;font-weight:700;color:#147A4F;">{{ ch.uplift }}</span>
+              <span style="text-align:right;font-size:13px;font-weight:700;">{{ ch.roi }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background:#EBF5F0;border:1px solid #CDE7D9;border-radius:14px;padding:16px 18px;">
+          <div style="font-size:12px;font-weight:700;color:#147A4F;margin-bottom:4px;">Recommended Next Campaign</div>
+          <div style="font-size:14px;font-weight:700;color:#1A1A1A;">{{ bm.brand.bestRec }}</div>
+          <div style="font-size:12px;color:#3C4440;margin-top:4px;">Avg redemption rate {{ bm.brand.avgRedRate }} · Projected uplift {{ bm.brand.projUplift }}</div>
+        </div>
+      </sc-if>
+
+      <!-- LOCATIONS TAB -->
+      <sc-if value="{{ bm.isLocations }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:14px;">
+          <div style="font-size:13px;font-weight:700;">{{ bm.brand.name }} · City-Level Performance</div>
+          <div style="font-size:12px;color:#9AA0A6;">{{ bm.brand.outlets }} outlets across {{ bm.brand.regionsCovered }} emirates</div>
+        </div>
+        <div style="display:grid;grid-template-columns:40px 1.8fr 0.7fr 1fr 1fr 1fr 1fr 120px;gap:10px;padding:9px 0;font-size:11px;color:#9AA0A6;font-weight:700;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #F0F1F0;"><span>#</span><span>Emirate</span><span style="text-align:center;">Outlets</span><span style="text-align:right;">Revenue</span><span style="text-align:right;">Growth</span><span style="text-align:right;">Customers</span><span style="text-align:right;">Transactions</span><span>Status</span></div>
+        <sc-for list="{{ bm.brand.cityRankings }}" as="c" hint-placeholder-count="7">
+          <div style="display:grid;grid-template-columns:40px 1.8fr 0.7fr 1fr 1fr 1fr 1fr 120px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #F8F9F8;">
+            <span style="font-size:12px;color:#B7BDB9;font-weight:700;">{{ c.rank }}</span>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <span style="font-size:13.5px;font-weight:700;">{{ c.name }}</span>
+              <span style="font-size:11px;color:#9AA0A6;">{{ c.share }} of brand revenue · {{ c.walletShare }} wallet share</span>
+            </div>
+            <span style="text-align:center;font-size:13px;font-weight:600;color:#3C4440;">{{ c.outlets }}</span>
+            <span style="text-align:right;font-size:13.5px;font-weight:700;">{{ c.revenue }}</span>
+            <span style="text-align:right;font-size:13px;font-weight:600;color: {{ c.growthColor }};">{{ c.growth }}</span>
+            <span style="text-align:right;font-size:13px;color:#5C6360;">{{ c.customers }}</span>
+            <span style="text-align:right;font-size:13px;color:#5C6360;">{{ c.txns }}</span>
+            <span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background: {{ c.statusBg }};color: {{ c.statusFg }};">{{ c.statusLabel }}</span>
+          </div>
+        </sc-for>
+      </sc-if>
+
+      <!-- AI INSIGHTS TAB -->
+      <sc-if value="{{ bm.isInsights }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <sc-for list="{{ bm.brand.insights }}" as="ins" hint-placeholder-count="6">
+            <div style="border:1px solid #E8EBE9;border-radius:14px;padding:18px 20px;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background: {{ ins.typeBg }};color: {{ ins.typeFg }};">{{ ins.typeLabel }}</span>
+              </div>
+              <div style="font-size:14px;font-weight:700;color:#1A1A1A;margin-bottom:6px;line-height:1.4;">{{ ins.title }}</div>
+              <div style="font-size:12.5px;color:#5C6360;line-height:1.55;margin-bottom:12px;">{{ ins.desc }}</div>
+              <span style="font-size:12px;font-weight:700;color:#147A4F;cursor:pointer;" style-hover="opacity:.7;">{{ ins.action }} →</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
 class Component extends DCLogic {
@@ -975,6 +1193,7 @@ class Component extends DCLogic {
       catMapLayers:[{id:'dining',label:'Dining'},{id:'grocery',label:'Grocery'},{id:'coffee',label:'Coffee'},{id:'fashion',label:'Fashion'},{id:'electronics',label:'Electronics'},{id:'beauty',label:'Beauty'},{id:'entertainment',label:'Fun'},{id:'home',label:'Home'}].map(l=>({label:l.label,color:(D.categories.find(c=>c.id===l.id)||{color:'#9AA0A6'}).color,active:S.catMapLayer===l.id,bg:S.catMapLayer===l.id?(D.categories.find(c=>c.id===l.id)||{color:'#1A1A1A'}).color:'#F3F4F3',fg:S.catMapLayer===l.id?'#fff':'#3C4440',fn:()=>this.setCatMapLayer(l.id)})),
       catLayerActive:!!S.catMapLayer,catLayerName:S.catMapLayer?(D.catById[S.catMapLayer]&&D.catById[S.catMapLayer].name)||'':'',onClearCatLayer:()=>this.setCatMapLayer(null),
       catModalOpen:S.catModalOpen,catModalBg:S.catModalOpen?'1':'0',catModalPE:S.catModalOpen?'auto':'none',catModalTf:S.catModalOpen?'translateY(0)':'translateY(2%)',onCloseCatModal:()=>this.closeCatModal(),
+      bmTransform:S.brandModalOpen?'translateY(0)':'translateY(2%)',
       catModal:(()=>{const EMPTY={tabs:[],name:'',icon:'',color:'#ccc',opp:'',oppBg:'#F5F6F5',oppFg:'#9AA0A6',rev:'',txns:'',customers:'',atv:'',growth:'',growthColor:'#9AA0A6',share:'',wallet:'',merchants:'',execSumC:'',topBrands:[],catRegions:[],segments:[],cross:[],repeat:'',aInsights:[],oppScore:'',projUplift:'',projCust:'',projRed:'',projConf:'',isTabOverview:false,isTabBrands:false,isTabRegional:false,isTabCustomers:false,isTabInsights:false,isTabOpp:false};if(!S.catModalOpen||!S.catModalName)return EMPTY;const c=D.catById[S.catModalName];if(!c)return{tabs:[],overview:{},brands:[],regions:[],customers:{},insights:[],opportunities:{}};
         const scope=S.regionId?D.regionById[S.regionId].stores:D.allStores;const cs=scope.filter(s=>(D.BRAND_CATS[s.brand]||'other')===S.catModalName);
         const cRev=cs.reduce((a,s)=>a+s.revenue,0),cTx=cs.reduce((a,s)=>a+s.txns,0),cCu=cs.reduce((a,s)=>a+s.customers,0),scopeR=scope.reduce((a,s)=>a+s.revenue,0)||1;
