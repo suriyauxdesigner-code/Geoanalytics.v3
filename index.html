@@ -151,7 +151,7 @@
           <!-- scope badge on map -->
           <div style="position:absolute;top:14px;left:58px;z-index:600;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #E8EBE9;border-radius:9px;padding:6px 11px;box-shadow:0 2px 10px rgba(0,0,0,.08);font-size:13px;font-weight:600;">
             <span style="width:7px;height:7px;border-radius:50%;background:#1B8A5C;"></span>{{ panelTitle }}
-            <sc-if value="{{ showCanReset }}" hint-placeholder-val="{{ false }}"><span onClick="{{ onCrumbDubai }}" style="cursor:pointer;color:#9AA0A6;margin-left:3px;border-left:1px solid #E8EBE9;padding-left:8px;font-weight:600;">↺ All UAE</span></sc-if>
+            <sc-if value="{{ showCanReset }}" hint-placeholder-val="{{ false }}"><span onClick="{{ onCrumbDubai }}" style="cursor:pointer;color:#9AA0A6;margin-left:3px;border-left:1px solid #E8EBE9;padding-left:8px;font-weight:600;">↺ All Markets</span></sc-if>
           </div>
           <!-- right-side panels column -->
           <div style="position:absolute;top:14px;right:14px;z-index:600;width:268px;display:flex;flex-direction:column;gap:8px;">
@@ -757,7 +757,7 @@ class Component extends DCLogic {
     super(props);
     this.data=this.buildData();
     this.state={
-      level:'uae',regionId:null,storeId:null,brandFilter:null,
+      level:'global',regionId:null,storeId:null,brandFilter:null,
       view:'revenue',drawerOpen:false,drawerType:null,
       brandModalName:null,storeBack:'region',
       regionMenu:false,drawerTab:'overview',intelTab:'regions',brandSortTab:'revenue',
@@ -786,13 +786,21 @@ class Component extends DCLogic {
     const DAYS=['Fri\u2013Sat','Thu\u2013Sat','Sat\u2013Sun','Wed\u2013Fri'];
     const RECS=['Weekend cashback boost','Evening happy-hour rewards','New-customer acquisition offer','Loyalty multiplier for repeat buyers','Premium-card exclusive perks'];
     const regionDefs=[
-      {id:'dubai',name:'Dubai',lat:25.2048,lng:55.2708,w:1.00,malls:['The Dubai Mall','Mall of the Emirates','City Walk'],mi:{affluent:62,tourist:58,office:72,family:45,weekend:68,spendPwr:89,compCount:38},mobility:['abudhabi','sharjah','ajman'],catch:[28,32,24,16]},
-      {id:'abudhabi',name:'Abu Dhabi',lat:24.4539,lng:54.3773,w:0.85,malls:['Yas Mall','Abu Dhabi Mall','Dalma Mall'],mi:{affluent:58,tourist:44,office:68,family:52,weekend:62,spendPwr:82,compCount:28},mobility:['dubai','alain','ruwais'],catch:[32,30,24,14]},
-      {id:'sharjah',name:'Sharjah',lat:25.3462,lng:55.4209,w:0.62,malls:['City Centre Sharjah','Al Zahia','Megamall Sharjah'],mi:{affluent:28,tourist:32,office:52,family:68,weekend:64,spendPwr:56,compCount:34},mobility:['dubai','ajman','rasalkhaimah'],catch:[24,32,28,16]},
-      {id:'ajman',name:'Ajman',lat:25.4052,lng:55.5136,w:0.42,malls:['Ajman City Centre','Al Rashidya Mall','Safeer Mall'],mi:{affluent:22,tourist:18,office:42,family:72,weekend:58,spendPwr:44,compCount:26},mobility:['sharjah','dubai','ummalquwain'],catch:[22,34,28,16]},
-      {id:'rasalkhaimah',name:'Ras Al Khaimah',lat:25.7895,lng:55.9432,w:0.38,malls:['Al Naeem Mall','Manar Mall','RAK Mall'],mi:{affluent:32,tourist:38,office:38,family:62,weekend:72,spendPwr:52,compCount:18},mobility:['ummalquwain','fujairah','sharjah'],catch:[18,28,34,20]},
-      {id:'fujairah',name:'Fujairah',lat:25.1288,lng:56.3265,w:0.28,malls:['Fujairah City Centre','Al Fujairah Mall','Hamad Centre'],mi:{affluent:24,tourist:42,office:34,family:58,weekend:66,spendPwr:46,compCount:14},mobility:['rasalkhaimah','ummalquwain','sharjah'],catch:[16,26,36,22]},
-      {id:'ummalquwain',name:'Umm Al Quwain',lat:25.5641,lng:55.5553,w:0.18,malls:['UAQ Mall','Dream Land','Marina Mall UAQ'],mi:{affluent:18,tourist:24,office:28,family:64,weekend:58,spendPwr:38,compCount:10},mobility:['ajman','sharjah','rasalkhaimah'],catch:[14,28,38,20]},
+      {id:'dubai',name:'Dubai',lat:25.2048,lng:55.2708,w:1.00,spread:0.06,malls:['The Dubai Mall','Mall of the Emirates','City Walk','JBR Walk'],mi:{affluent:62,tourist:58,office:72,family:45,weekend:68,spendPwr:89,compCount:38},mobility:['abudhabi','london','singapore'],catch:[28,32,24,16]},
+      {id:'london',name:'London',lat:51.5074,lng:-0.1278,w:0.96,spread:0.12,malls:['Westfield London','Canary Wharf','Oxford Street','King\'s Road'],mi:{affluent:72,tourist:82,office:88,family:42,weekend:65,spendPwr:92,compCount:55},mobility:['paris','amsterdam','dubai'],catch:[22,30,28,20]},
+      {id:'newyork',name:'New York',lat:40.7128,lng:-74.0060,w:0.98,spread:0.14,malls:['Fifth Avenue','Brookfield Place','Hudson Yards','SoHo'],mi:{affluent:74,tourist:80,office:90,family:40,weekend:58,spendPwr:95,compCount:60},mobility:['london','toronto','miami'],catch:[20,26,30,24]},
+      {id:'singapore',name:'Singapore',lat:1.3521,lng:103.8198,w:0.92,spread:0.06,malls:['Marina Bay Sands','ION Orchard','VivoCity','Jewel Changi'],mi:{affluent:70,tourist:76,office:82,family:48,weekend:64,spendPwr:90,compCount:45},mobility:['dubai','tokyo','mumbai'],catch:[24,28,30,18]},
+      {id:'paris',name:'Paris',lat:48.8566,lng:2.3522,w:0.88,spread:0.10,malls:['Galeries Lafayette','Le Marais','La Défense','Champs-Élysées'],mi:{affluent:68,tourist:85,office:62,family:38,weekend:70,spendPwr:88,compCount:48},mobility:['london','amsterdam','berlin'],catch:[24,28,30,18]},
+      {id:'tokyo',name:'Tokyo',lat:35.6762,lng:139.6503,w:0.94,spread:0.11,malls:['Shibuya 109','Ginza Six','Roppongi Hills','Shinjuku'],mi:{affluent:68,tourist:72,office:85,family:52,weekend:70,spendPwr:88,compCount:50},mobility:['singapore','sydney','newyork'],catch:[22,26,32,20]},
+      {id:'abudhabi',name:'Abu Dhabi',lat:24.4539,lng:54.3773,w:0.85,spread:0.07,malls:['Yas Mall','Abu Dhabi Mall','Dalma Mall','The Galleria'],mi:{affluent:58,tourist:44,office:68,family:52,weekend:62,spendPwr:82,compCount:28},mobility:['dubai','riyadh','london'],catch:[32,30,24,14]},
+      {id:'mumbai',name:'Mumbai',lat:19.0760,lng:72.8777,w:0.82,spread:0.13,malls:['Palladium Mall','Phoenix Marketcity','Linking Road','Bandra Kurla'],mi:{affluent:48,tourist:44,office:62,family:65,weekend:68,spendPwr:70,compCount:42},mobility:['dubai','singapore','london'],catch:[28,32,26,14]},
+      {id:'sydney',name:'Sydney',lat:-33.8688,lng:151.2093,w:0.78,spread:0.12,malls:['Westfield Sydney','The Galeries','Bondi Junction','Chatswood'],mi:{affluent:62,tourist:68,office:65,family:58,weekend:72,spendPwr:82,compCount:36},mobility:['singapore','tokyo','london'],catch:[26,28,30,16]},
+      {id:'riyadh',name:'Riyadh',lat:24.7136,lng:46.6753,w:0.90,spread:0.10,malls:['Kingdom Centre','Mall of Arabia','Al Nakheel Mall','Riyadh Park'],mi:{affluent:55,tourist:38,office:70,family:58,weekend:72,spendPwr:85,compCount:30},mobility:['dubai','abudhabi','cairo'],catch:[30,28,26,16]},
+      {id:'toronto',name:'Toronto',lat:43.6532,lng:-79.3832,w:0.76,spread:0.12,malls:['Yorkdale Shopping','CF Eaton Centre','Sherway Gardens','Square One'],mi:{affluent:58,tourist:52,office:68,family:55,weekend:65,spendPwr:78,compCount:38},mobility:['newyork','london','dubai'],catch:[28,30,26,16]},
+      {id:'amsterdam',name:'Amsterdam',lat:52.3676,lng:4.9041,w:0.72,spread:0.08,malls:['Magna Plaza','PC Hooftstraat','Amsterdam ArenA','De Bijenkorf'],mi:{affluent:65,tourist:78,office:72,family:35,weekend:62,spendPwr:84,compCount:40},mobility:['paris','london','berlin'],catch:[26,30,28,16]},
+      {id:'cairo',name:'Cairo',lat:30.0444,lng:31.2357,w:0.68,spread:0.12,malls:['City Stars','Mall of Egypt','Cairo Festival City','Citystars'],mi:{affluent:38,tourist:52,office:48,family:68,weekend:72,spendPwr:58,compCount:28},mobility:['dubai','riyadh','london'],catch:[24,28,32,16]},
+      {id:'saopaulo',name:'São Paulo',lat:-23.5505,lng:-46.6333,w:0.80,spread:0.14,malls:['Shopping Iguatemi','JK Iguatemi','Pátio Higienópolis','Morumbi'],mi:{affluent:44,tourist:36,office:58,family:62,weekend:70,spendPwr:65,compCount:35},mobility:['newyork','toronto','london'],catch:[26,28,30,16]},
+      {id:'nairobi',name:'Nairobi',lat:-1.2921,lng:36.8219,w:0.62,spread:0.10,malls:['Two Rivers Mall','Village Market','The Hub Karen','Garden City'],mi:{affluent:32,tourist:40,office:52,family:62,weekend:65,spendPwr:52,compCount:22},mobility:['cairo','dubai','london'],catch:[22,28,34,16]},
     ];
     const trend=(base,growth,jit)=>{const out=[];for(let i=0;i<12;i++){const slope=1+(growth/100)*((i-5.5)/11);out.push(Math.max(base*0.4,base*slope*(0.90+jit(i)*0.20)));}return out;};
     const norm=(arr)=>{const t=arr.reduce((a,b)=>a+b,0);const out=arr.map(v=>Math.round(v/t*100));out[0]+=100-out.reduce((a,b)=>a+b,0);return out;};
@@ -802,8 +810,9 @@ class Component extends DCLogic {
     const CORE=['Carrefour','Starbucks','McDonalds','Amazon'].map(nm=>BRANDS.findIndex(b=>b.n===nm));
     let allStores=[];let sid=0;
     const regions=regionDefs.map((rd)=>{
-      const subs=[];rd.malls.forEach(nm=>subs.push({name:nm,lat:rd.lat+rf(-0.014,0.014),lng:rd.lng+rf(-0.014,0.014)}));
-      const extraSub=ri(3,5);for(let z=0;z<extraSub;z++)subs.push({name:rd.malls[ri(0,rd.malls.length-1)]+' '+SUFFIX[ri(0,SUFFIX.length-1)],lat:rd.lat+rf(-0.019,0.019),lng:rd.lng+rf(-0.019,0.019)});
+      const sp=rd.spread||0.06;
+      const subs=[];rd.malls.forEach(nm=>subs.push({name:nm,lat:rd.lat+rf(-sp,sp),lng:rd.lng+rf(-sp,sp)}));
+      const extraSub=ri(3,5);for(let z=0;z<extraSub;z++)subs.push({name:rd.malls[ri(0,rd.malls.length-1)]+' '+SUFFIX[ri(0,SUFFIX.length-1)],lat:rd.lat+rf(-sp*1.35,sp*1.35),lng:rd.lng+rf(-sp*1.35,sp*1.35)});
       const PREFIX=rd.id.slice(0,3).toUpperCase();const storeCount=Math.round(rd.w*150)+ri(20,55);const stores=[];
       for(let k=0;k<storeCount;k++){
         const id=sid++;const bi=(rng()<0.5)?CORE[ri(0,CORE.length-1)]:ri(0,BRANDS.length-1);const br=BRANDS[bi];
@@ -823,7 +832,7 @@ class Component extends DCLogic {
         let rec;if(newPct>=46)rec=RECS[2];else if(repeat>=60)rec=RECS[3];else if(cardVals[2]>=30)rec=RECS[4];else if(/Fri|Sat|Sun/.test(peakDays))rec=RECS[0];else rec=RECS[1];
         const projectedUplift=+rf(6,23).toFixed(1);const jit=(i)=>seed(id*97+i*13+7)();
         stores.push({id:'s'+id,code:PREFIX+'-'+(1000+id),name:br.n+(variant?' '+variant:'')+' \u2014 '+sub.name,brand:br.n,init:br.i||br.n[0],color:br.c,
-          regionId:rd.id,regionName:rd.name,location:sub.name,lat:sub.lat+rf(-0.0035,0.0035),lng:sub.lng+rf(-0.0035,0.0035),
+          regionId:rd.id,regionName:rd.name,location:sub.name,lat:sub.lat+rf(-sp*0.06,sp*0.06),lng:sub.lng+rf(-sp*0.06,sp*0.06),
           revenue,txns,customers,atv,revGrowth,txnGrowth,custGrowth,cashback,offers,issued,redemptionRate,campaign,activeCampaigns,
           repeat,newPct,visits,oppScore,recommendedCampaign:rec,projectedUplift,onlinePct,contactless,walletShare,dayParts,crossShop:cs,campaignHistory:hist,
           segments:SEG.map((s,ix)=>({name:s[0],color:s[1],pct:segVals[ix]})),
@@ -845,12 +854,12 @@ class Component extends DCLogic {
     const highDens=[...regions].sort((a,b)=>b.customers/b.stores.length-a.customers/a.stores.length)[0];
     const slowG=[...regions].sort((a,b)=>a.revGrowth-b.revGrowth)[0];
     const aiInsights=[
-      {id:'ai1',type:'positive',title:topG.name+' continues to lead spending growth',desc:'Revenue in '+topG.name+' grew '+topG.revGrowth.toFixed(1)+'% \u2014 '+Math.abs(topG.revGrowth-avgG).toFixed(1)+'pp above the UAE average. Customer density and repeat visits remain the highest across the country.',confidence:87,regionId:topG.id,action:'Explore Emirate'},
-      {id:'ai2',type:'warning',title:highDens.name+' shows high demand, slower merchant growth',desc:'Customer footfall in '+highDens.name+' ranks among the UAE\'s highest, yet merchant engagement and offer participation remain below national average. This emirate has untapped commercial potential.',confidence:82,regionId:highDens.id,action:'Explore Emirate'},
-      {id:'ai3',type:'positive',title:'Weekend evening spending is rising UAE-wide',desc:'Fri\u2013Sat transactions between 6PM\u201310PM now account for the highest-value customer sessions across all UAE emirates. Premium spending activity is most concentrated in this window.',confidence:91,action:'View Regional Analytics'},
-      {id:'ai4',type:'opportunity',title:'Premium customer spending increased 18%',desc:'Affluent and premium card spending has grown significantly across Dubai and Abu Dhabi. These customers represent a disproportionate share of total wallet contribution.',confidence:85,regionId:topOpp.id,action:'Explore Emirate'},
-      {id:'ai5',type:'warning',title:slowG.name+' requires closer attention',desc:'Revenue growth in '+slowG.name+' lags the UAE average by '+Math.abs(slowG.revGrowth-avgG).toFixed(1)+'pp. Customer acquisition remains healthy but spending per visit is declining.',confidence:74,regionId:slowG.id,action:'Explore Emirate'},
-      {id:'ai6',type:'neutral',title:'Lunchtime spending growing across business hubs',desc:'Transactions between 12PM\u20132PM have increased 14% in Dubai and Abu Dhabi over the past quarter, driven by office-density customer segments returning to in-person dining.',confidence:69,action:'View Regional Analytics'},
+      {id:'ai1',type:'positive',title:topG.name+' continues to lead spending growth',desc:'Revenue in '+topG.name+' grew '+topG.revGrowth.toFixed(1)+'% \u2014 '+Math.abs(topG.revGrowth-avgG).toFixed(1)+'pp above the global average. Customer density and repeat visits remain the highest across all markets.',confidence:87,regionId:topG.id,action:'Explore Market'},
+      {id:'ai2',type:'warning',title:highDens.name+' shows high demand, slower merchant growth',desc:'Customer footfall in '+highDens.name+' ranks among the highest globally, yet merchant engagement and offer participation remain below global average. This market has significant untapped commercial potential.',confidence:82,regionId:highDens.id,action:'Explore Market'},
+      {id:'ai3',type:'positive',title:'Weekend evening spending is rising globally',desc:'Fri\u2013Sat transactions between 6PM\u201310PM now account for the highest-value customer sessions across all markets. Premium spending activity is most concentrated in this window.',confidence:91,action:'View Regional Analytics'},
+      {id:'ai4',type:'opportunity',title:'Premium customer spending increased 18%',desc:'Affluent and premium card spending has grown significantly across top-tier markets. These customers represent a disproportionate share of total wallet contribution globally.',confidence:85,regionId:topOpp.id,action:'Explore Market'},
+      {id:'ai5',type:'warning',title:slowG.name+' requires closer attention',desc:'Revenue growth in '+slowG.name+' lags the global average by '+Math.abs(slowG.revGrowth-avgG).toFixed(1)+'pp. Customer acquisition remains healthy but spending per visit is declining.',confidence:74,regionId:slowG.id,action:'Explore Market'},
+      {id:'ai6',type:'neutral',title:'Lunchtime spending growing across business hubs',desc:'Transactions between 12PM\u20132PM have increased 14% in major urban markets over the past quarter, driven by office-density customer segments returning to in-person dining.',confidence:69,action:'View Regional Analytics'},
     ];
     // ── Category aggregation ──────────────────────────────────────
     const catMap={};allStores.forEach(s=>{const cid=BRAND_CATS[s.brand]||'other';if(!catMap[cid]){const def=CATS.find(c=>c.id===cid)||CATS[CATS.length-1];catMap[cid]={...def,stores:[],revenue:0,txns:0,customers:0,gw:0,cashback:0,offers:0,repeat:0,rw:0};}const cm=catMap[cid];cm.stores.push(s);cm.revenue+=s.revenue;cm.txns+=s.txns;cm.customers+=s.customers;cm.gw+=s.revGrowth*s.revenue;cm.cashback+=s.cashback;cm.offers+=s.offers;cm.repeat+=s.repeat*s.customers;cm.rw+=s.customers;});
@@ -887,9 +896,9 @@ class Component extends DCLogic {
   async loadLeaflet(){try{if(!window.L)await this.loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');if(window.L&&!window.L.heatLayer)await this.loadScript('https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js');if(window.L&&!window.L.markerClusterGroup)await this.loadScript('https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js');}catch(e){}this.tryInit();}
   tryInit(){if(window.L&&document.getElementById('luneMap')){try{this.initMap();}catch(e){console.warn(e);}return;}this._t=(this._t||0)+1;if(this._t<120)setTimeout(()=>this.tryInit(),100);}
   initMap(){
-    const L=window.L,bounds=L.latLngBounds([22.5,51.0],[26.2,56.8]);
-    const map=L.map('luneMap',{zoomControl:true,minZoom:6,maxZoom:16,maxBounds:bounds,maxBoundsViscosity:1.0,attributionControl:true,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,zoomSnap:0.5,wheelDebounceTime:60});
-    map.setView([24.2,54.8],7);map.setMinZoom(map.getBoundsZoom(bounds));
+    const L=window.L;
+    const map=L.map('luneMap',{zoomControl:true,minZoom:2,maxZoom:16,attributionControl:true,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,zoomSnap:0.5,wheelDebounceTime:60});
+    map.setView([20,10],2);
     L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'\u00a9 OpenStreetMap \u00a9 CARTO'}).addTo(map);
     // Force map container to have correct width regardless of flex parent
     const mc=document.getElementById('luneMap');if(mc){const pr=mc.parentElement;if(pr){pr.style.width='100%';pr.style.display='block';mc.style.width='100%';}}
@@ -913,14 +922,14 @@ class Component extends DCLogic {
       if(map.hasLayer(this.cluster))map.removeLayer(this.cluster);
       if(isHeat&&L.heatLayer){const max=Math.max(1,...this.data.allStores.map(s=>this.metricOf(s)));this.heat=L.heatLayer(this.data.allStores.map(s=>[s.lat,s.lng,this.metricOf(s)/max]),{radius:34,blur:26,maxZoom:13,minOpacity:.32,gradient:this.heatGrad()}).addTo(map);}
       else{const sz=36;regions.forEach(r=>{const pinHtml='<div style="display:flex;flex-direction:column;align-items:center;cursor:pointer;"><div style="position:relative;width:'+sz+'px;height:'+Math.round(sz*1.3)+'px;filter:drop-shadow(0 3px 7px rgba(8,30,24,.35));"><div style="width:'+sz+'px;height:'+sz+'px;background:#147A4F;border:2.5px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);position:absolute;"></div></div><div style="font-size:10px;font-weight:700;color:#1A1A1A;white-space:nowrap;background:rgba(255,255,255,0.94);padding:2px 7px;border-radius:4px;box-shadow:0 1px 5px rgba(0,0,0,.13);margin-top:-2px;">'+r.name+'</div></div>';const icon=L.divIcon({className:'lune-emirate-pin',html:pinHtml,iconSize:[80,Math.round(sz*1.3)+20],iconAnchor:[40,Math.round(sz*1.3)],popupAnchor:[0,-Math.round(sz*1.3)-4]});const mk=L.marker([r.lat,r.lng],{icon});mk.bindTooltip('<b>'+r.name+'</b><br>'+this.aed(r.revenue)+' \u00b7 Opp '+r.oppScore+'/100',{className:'lune-tt',direction:'top',offset:[0,-Math.round(sz*1.3)-4]});mk.on('click',()=>this.selectRegion(r.id));this.bubbleLayer.addLayer(mk);});}
-      if(fly)this.doFly(L.latLngBounds(regions.map(r=>[r.lat,r.lng])).pad(0.25),8);
+      if(fly)this.doFly(L.latLngBounds(regions.map(r=>[r.lat,r.lng])).pad(0.15),3);
     } else {
       let pins=rid?this.data.regionById[rid].stores:this.data.allStores;if(bf)pins=pins.filter(s=>s.brand===bf);if(catBrands)pins=pins.filter(s=>catBrands.includes(s.brand));
       if(rid&&!bf&&!catBrands&&!isHeat){
         // \u2500\u2500 TIER 2: emirate selected, no filter \u2014 brand-coloured pins per store \u2500\u2500
         if(map.hasLayer(this.cluster))map.removeLayer(this.cluster);
         pins.forEach(s=>{const sel=s.id===this.state.storeId;const sz=sel?38:28;const html='<div style="position:relative;width:'+sz+'px;height:'+Math.round(sz*1.32)+'px;filter:drop-shadow(0 2px 5px rgba(8,30,24,.25));"><div style="width:'+sz+'px;height:'+sz+'px;background:'+s.color+';border:'+(sel?'3px solid #06332A':'2px solid rgba(255,255,255,0.9)')+';border-radius:50% 50% 50% 0;transform:rotate(-45deg);position:absolute;left:0;top:0;"></div><div style="position:absolute;left:0;top:0;width:'+sz+'px;height:'+sz+'px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:'+(sel?13:10)+'px;font-family:Hanken Grotesk,sans-serif;">'+s.init+'</div></div>';const icon=L.divIcon({className:'lune-pin',html,iconSize:[sz,Math.round(sz*1.32)],iconAnchor:[sz/2,sz],popupAnchor:[0,-sz]});const mk=L.marker([s.lat,s.lng],{icon,zIndexOffset:sel?1000:0});mk.bindTooltip('<b>'+s.brand+'</b> \u00b7 '+s.location+'<br>'+this.aed(s.revenue),{className:'lune-tt',direction:'top',offset:[0,-sz-2]});mk.on('click',()=>this.selectStore(s.id));this.bubbleLayer.addLayer(mk);});
-        if(fly&&pins.length)this.doFly(L.latLngBounds(pins.map(s=>[s.lat,s.lng])).pad(0.35),12);
+        if(fly&&pins.length)this.doFly(L.latLngBounds(pins.map(s=>[s.lat,s.lng])).pad(0.35),10);
       } else {
         // \u2500\u2500 TIER 2b: brand/category filter \u2014 labelled store pins \u2500\u2500
         if(!map.hasLayer(this.cluster))map.addLayer(this.cluster);
@@ -931,7 +940,7 @@ class Component extends DCLogic {
     }
     setTimeout(()=>map.invalidateSize(),40);
   }
-  onMapMove(){if(this._programmatic||!this.map||this.state.brandFilter)return;const z=this.map.getZoom();if(z>=9.5){const c=this.map.getCenter();let best=null,bd=1e9;this.data.regions.forEach(r=>{const d=(r.lat-c.lat)*(r.lat-c.lat)+(r.lng-c.lng)*(r.lng-c.lng);if(d<bd){bd=d;best=r;}});if(best&&best.id!==this.state.regionId)this.setState({level:'region',regionId:best.id,storeId:null});}else if(this.state.regionId){this.setState({level:'uae',regionId:null,storeId:null});}}
+  onMapMove(){if(this._programmatic||!this.map||this.state.brandFilter)return;const z=this.map.getZoom();if(z>=7){const c=this.map.getCenter();let best=null,bd=1e9;this.data.regions.forEach(r=>{const d=(r.lat-c.lat)*(r.lat-c.lat)+(r.lng-c.lng)*(r.lng-c.lng);if(d<bd){bd=d;best=r;}});if(best&&best.id!==this.state.regionId)this.setState({level:'region',regionId:best.id,storeId:null});}else if(this.state.regionId){this.setState({level:'global',regionId:null,storeId:null});}}
 
   selectRegion(id){this._flyOnNextSync=true;this.setState({level:'region',regionId:id,storeId:null,drawerOpen:false,drawerType:null});}
   selectStore(id){const st=this.data.allStores.find(s=>s.id===id);const changing=!this.state.brandFilter&&this.state.regionId!==st.regionId;this._flyOnNextSync=changing;const ns={storeId:id,drawerOpen:false};if(!this.state.brandFilter){ns.level='region';ns.regionId=st.regionId;}this.setState(ns);}
@@ -959,7 +968,7 @@ class Component extends DCLogic {
   closeRegionMenu(){this.setState({regionMenu:false});}
   onToggleEmirBrands(){this.setState({emirBrandsOpen:!this.state.emirBrandsOpen});}
   focusRegion(id){this._flyOnNextSync=true;this.setState({level:'region',regionId:id,storeId:null,regionMenu:false});}
-  onCrumbDubai(){this._flyOnNextSync=true;this.setState({level:'uae',regionId:null,storeId:null,brandFilter:null,drawerOpen:false,drawerType:null,regionMenu:false});}
+  onCrumbDubai(){this._flyOnNextSync=true;this.map&&this.map.setView([20,10],2);this.setState({level:'global',regionId:null,storeId:null,brandFilter:null,drawerOpen:false,drawerType:null,regionMenu:false});}
   onBackToDrawer(){this.setState({storeId:null,drawerType:this.state.storeBack==='brand'?'brand':'region',drawerTab:'overview'});}
   segV(v){const a=this.state.view===v;return{bg:a?'#fff':'transparent',fg:a?'#147A4F':'#73787E',sh:a?'0 1px 3px rgba(0,0,0,.10)':'none',fn:()=>this.setView(v)};}
   dtab(id,label){const a=this.state.drawerTab===id;return{label,fn:()=>this.setDrawerTab(id),border:a?'#147A4F':'transparent',fg:a?'#147A4F':'#9AA0A6'};}
@@ -969,7 +978,7 @@ class Component extends DCLogic {
     const S=this.state,D=this.data;
     const stores=this.scopeStores();const a=this.agg(stores);const dubaiA=this.agg(D.allStores);
     const region=S.regionId?D.regionById[S.regionId]:null;
-    const scopeName=region?region.name:'UAE';
+    const scopeName=region?region.name:'Global';
 
     // Exec KPIs
     const avgWallet=stores.reduce((s,x)=>s+x.walletShare,0)/(stores.length||1);
@@ -995,9 +1004,9 @@ class Component extends DCLogic {
 
     // Region dropdown
     const regionsByRev=[...D.regions].sort((x,y)=>y.revenue-x.revenue);
-    const regionLabel=region?region.name:'All UAE';
+    const regionLabel=region?region.name:'All Markets';
     const regionMenu=[
-      {name:'All UAE',val:'',bg:!S.regionId?'#EBF5F0':'transparent',fg:!S.regionId?'#147A4F':'#1A1A1A',fn:()=>this.onCrumbDubai()},
+      {name:'All Markets',val:'',bg:!S.regionId?'#EBF5F0':'transparent',fg:!S.regionId?'#147A4F':'#1A1A1A',fn:()=>this.onCrumbDubai()},
       ...regionsByRev.map(r=>({name:r.name,val:(r.revenue/dubaiA.revenue*100).toFixed(1)+'%',bg:S.regionId===r.id?'#EBF5F0':'transparent',fg:S.regionId===r.id?'#147A4F':'#1A1A1A',fn:()=>this.focusRegion(r.id)}))
     ];
 
@@ -1007,7 +1016,7 @@ class Component extends DCLogic {
     const brandPoolAgg=this.brandAgg(brandPool);const maxBR=Math.max(...brandPoolAgg.map(b=>b.revenue));
     const brandIntelRows=[...brandPoolAgg].sort((x,y)=>y.revenue-x.revenue).slice(0,12).map((b,i)=>{const opp=Math.max(38,Math.min(95,Math.round(b.revenue/maxBR*70+30)));return{rank:i+1,init:b.init||b.name[0],color:b.color,name:b.name,loc:b.topLoc,revenue:this.aedShort(b.revenue),growth:this.sg(b.growth),growthColor:this.gc(b.growth),outlets:''+b.count,opp:''+opp,oppColor:this.oppStyle(opp).fg,fn:()=>this.openBrand(b.name)};});
     const storeIntelRows=[...stores].sort((x,y)=>y.revenue-x.revenue).slice(0,12).map((s,i)=>({rank:i+1,init:s.init,color:s.color,name:s.brand,loc:s.location,region:s.regionName,revenue:this.aedShort(s.revenue),growth:this.sg(s.revGrowth),growthColor:this.gc(s.revGrowth),opp:''+s.oppScore,oppColor:this.oppStyle(s.oppScore).fg,fn:()=>this.selectStore(s.id)}));
-    const intelTabs=[['regions','Emirates']].map(([id,label])=>{const ac=S.intelTab===id;return{id,label,fn:()=>this.setIntelTab(id),bg:ac?'#147A4F':'transparent',fg:ac?'#fff':'#73787E'};});
+    const intelTabs=[['regions','Markets']].map(([id,label])=>{const ac=S.intelTab===id;return{id,label,fn:()=>this.setIntelTab(id),bg:ac?'#147A4F':'transparent',fg:ac?'#fff':'#73787E'};});
 
     // Customer
     const dist=this.dist(stores,S.regionId?(S.regionId.length*31):7);
@@ -1066,7 +1075,7 @@ class Component extends DCLogic {
         const avgOpp=Math.round(sum(s=>s.oppScore)/bs.length);const bos=this.oppStyle(avgOpp);
         const recCount={};bs.forEach(s=>recCount[s.recommendedCampaign]=(recCount[s.recommendedCampaign]||0)+1);const bestRec=Object.entries(recCount).sort((a,b)=>b[1]-a[1])[0][0];
         const bSeg=[0,0,0,0];bs.forEach(s=>s.segments.forEach((sg,ix)=>bSeg[ix]+=sg.pct));const bSegT=bSeg.reduce((a,b)=>a+b);const bSegMax=Math.max(...bSeg);
-        db={name:S.brandModalName,color:bs[0].color,init:bs[0].init,scopeLabel:S.regionId?D.regionById[S.regionId].name:'UAE',outlets:bs.length+' outlets',regionsCovered:Object.keys(rg).length+' emirates',storeCount:bs.length,rev:this.aed(rev),txns:this.num(tx),customers:this.num(cu),atv:this.aed(rev/(tx||1)),revGrowth:this.sg(rgw),revGrowthColor:this.gc(rgw),share:(rev/scopeRev*100).toFixed(1)+'%',topRegion:topReg,topStore:topSt.location,opp:''+avgOpp,oppBg:bos.bg,oppFg:bos.fg,
+        db={name:S.brandModalName,color:bs[0].color,init:bs[0].init,scopeLabel:S.regionId?D.regionById[S.regionId].name:'Global',outlets:bs.length+' outlets',regionsCovered:Object.keys(rg).length+' markets',storeCount:bs.length,rev:this.aed(rev),txns:this.num(tx),customers:this.num(cu),atv:this.aed(rev/(tx||1)),revGrowth:this.sg(rgw),revGrowthColor:this.gc(rgw),share:(rev/scopeRev*100).toFixed(1)+'%',topRegion:topReg,topStore:topSt.location,opp:''+avgOpp,oppBg:bos.bg,oppFg:bos.fg,
           line:this.spark(tr,false),area:this.spark(tr,true),oppCampaign:bestRec,
           segments:SEG_NAMES.map((nm,ix)=>({name:nm,color:SEG_COLS[ix],pct:Math.round(bSeg[ix]/bSegT*100)+'%',bw:Math.round(bSeg[ix]/bSegMax*100)+'%'})),
           crossShop:bs[0].crossShop.map(x=>({name:x})),campaignHistory:bs[0].campaignHistory.map(h=>({name:h.name,period:h.period,uplift:'+'+h.uplift+'%',roi:h.roi+'\u00d7'})),
@@ -1172,7 +1181,7 @@ class Component extends DCLogic {
       regionLabel,regionMenu,regionMenuOpen:S.regionMenu,onToggleRegionMenu:()=>this.toggleRegionMenu(),onCloseRegionMenu:()=>this.closeRegionMenu(),
       onCrumbDubai:()=>this.onCrumbDubai(),
       kpi,seg,mapTitle,mapSub,legendTitle,legendGrad,
-      panelTitle:region?region.name:'UAE Overview',panelOpp:''+panelOppRaw,panelOppBg:panelOS.bg,panelOppFg:panelOS.fg,
+      panelTitle:region?region.name:'Global Overview',panelOpp:''+panelOppRaw,panelOppBg:panelOS.bg,panelOppFg:panelOS.fg,
       panelRev:this.aedShort(region?region.revenue:dubaiA.revenue),panelCust:this.num(region?region.customers:dubaiA.customers),
       panelStores:''+( region?region.stores.length:D.allStores.length ),panelWS:(region?(region.stores.reduce((s,x)=>s+x.walletShare,0)/region.stores.length).toFixed(0):avgWallet.toFixed(0))+'%',panelInsight,
       topEmirBrands,emirBrandsOpen,onToggleEmirBrands:()=>this.onToggleEmirBrands(),emirBrandsChevronRot:emirBrandsOpen?'rotate(180deg)':'rotate(0deg)',
@@ -1205,8 +1214,8 @@ class Component extends DCLogic {
         const catRegions=Object.values(regAgg).sort((x,y)=>y.rev-x.rev).map((r,i)=>{const rg=r.gw/r.rev;const os=this.oppStyle(Math.round(50+rg*0.7));return{rank:i+1,name:r.name,rev:this.aedShort(r.rev),txns:this.num(r.tx),customers:this.num(r.cu),growth:this.sg(rg),growthColor:this.gc(rg),share:(r.rev/cRev*100).toFixed(1)+'%',opp:Math.round(50+rg*0.7),oppColor:os.fg,badge:i===0?{label:'Highest performing',bg:'#EBF5F0',fg:'#147A4F'}:i===1?{label:'Fastest growing',bg:'#EBF0FA',fg:'#2E6FE0'}:null};});
         const segN=['Affluent','Families','Young Pros','Tourists'];const segC=['#1B8A5C','#2E6FE0','#9B59C9','#E8853D'];const segV=cs.reduce((acc,s)=>{s.segments.forEach((sg,ix)=>{acc[ix]=(acc[ix]||0)+sg.pct;});return acc;},[0,0,0,0]);const segT=segV.reduce((a,b)=>a+b)||1;const segMx=Math.max(...segV);
         const cross=D.crossCat[S.catModalName]||[];
-        const execSumC=c.name+' is '+(cOpp>=80?'one of the highest-performing':'a growing')+' categories in '+(S.regionId?D.regionById[S.regionId].name:'UAE')+', generating '+this.aedShort(cRev)+' in revenue across '+cs.length+' merchant outlets. Revenue has grown '+Math.abs(cGw).toFixed(1)+'% over the past six months'+( cGw>0?' — driven by '+segN[segV.indexOf(Math.max(...segV))]+' customers and '+((cs[0]&&cs[0].peakDays)||'weekend')+' peak spending.':'.')+' '+(cOpp>=75?'This category presents a strong opportunity for merchant growth initiatives.':'Targeted merchant engagement could improve performance in this category.');
-        const aInsights=[{text:c.name+' contributes '+( cRev/scopeR*100).toFixed(0)+'% of total spending in '+(S.regionId?D.regionById[S.regionId].name:'UAE')+'.'},{text:'Average basket value of '+this.aed(cAtv)+' — '+(cAtv>500?'well above':'at')+' category benchmark for merchant planning.'},{text:'Repeat customer rate of '+cRep.toFixed(0)+'% suggests '+(cRep>55?'strong brand loyalty':'moderate customer retention')+' within this category.'},{text:segN[segV.indexOf(Math.max(...segV))]+' customers represent the largest segment — a key audience for future merchant proposals.'},{text:'Top emirate: '+((catRegions[0]&&catRegions[0].name)||'Dubai')+' accounts for '+((catRegions[0]&&catRegions[0].share)||'–')+' of category revenue.'},{text:'Merchant density: '+cs.length+' outlets tracked — '+(cs.length<50?'potential for merchant acquisition':'healthy competitive landscape.')+''}];
+        const execSumC=c.name+' is '+(cOpp>=80?'one of the highest-performing':'a growing')+' categories in '+(S.regionId?D.regionById[S.regionId].name:'Global')+', generating '+this.aedShort(cRev)+' in revenue across '+cs.length+' merchant outlets. Revenue has grown '+Math.abs(cGw).toFixed(1)+'% over the past six months'+( cGw>0?' — driven by '+segN[segV.indexOf(Math.max(...segV))]+' customers and '+((cs[0]&&cs[0].peakDays)||'weekend')+' peak spending.':'.')+' '+(cOpp>=75?'This category presents a strong opportunity for merchant growth initiatives.':'Targeted merchant engagement could improve performance in this category.');
+        const aInsights=[{text:c.name+' contributes '+( cRev/scopeR*100).toFixed(0)+'% of total spending in '+(S.regionId?D.regionById[S.regionId].name:'Global')+'.'},{text:'Average basket value of '+this.aed(cAtv)+' — '+(cAtv>500?'well above':'at')+' category benchmark for merchant planning.'},{text:'Repeat customer rate of '+cRep.toFixed(0)+'% suggests '+(cRep>55?'strong brand loyalty':'moderate customer retention')+' within this category.'},{text:segN[segV.indexOf(Math.max(...segV))]+' customers represent the largest segment — a key audience for future merchant proposals.'},{text:'Top emirate: '+((catRegions[0]&&catRegions[0].name)||'Dubai')+' accounts for '+((catRegions[0]&&catRegions[0].share)||'–')+' of category revenue.'},{text:'Merchant density: '+cs.length+' outlets tracked — '+(cs.length<50?'potential for merchant acquisition':'healthy competitive landscape.')+''}];
         const tabs=[['overview','Overview'],['brands','Top Brands'],['regional','Regional'],['customers','Customers'],['insights','AI Insights'],['opportunity','Opportunity']].map(([id,label])=>{const ac=S.catModalTab===id;return{label,fn:()=>this.setCatModalTab(id),border:ac?'#147A4F':'transparent',fg:ac?'#147A4F':'#9AA0A6'};});
         return{tabs,name:c.name,icon:c.icon,color:c.color,rev:this.aed(cRev),txns:this.num(cTx),customers:this.num(cCu),atv:this.aed(cAtv),growth:this.sg(cGw),growthColor:this.gc(cGw),share:(cRev/scopeR*100).toFixed(1)+'%',wallet:cRep.toFixed(0)+'%',opp:''+cOpp,oppBg:osC.bg,oppFg:osC.fg,merchants:''+cs.length,execSumC,topBrands,catRegions,segments:segN.map((nm,ix)=>({name:nm,color:segC[ix],pct:Math.round(segV[ix]/segT*100)+'%',bw:Math.round(segV[ix]/segMx*100)+'%'})),cross,repeat:cRep.toFixed(0)+'%',aInsights,oppScore:''+cOpp,projUplift:'+'+Math.round(cGw*0.6+12)+'%',projCust:this.numInt(Math.round(cCu*0.11)),projRed:Math.round(32+cOpp*0.1)+'%',projConf:cOpp>=80?'High':cOpp>=65?'Medium':'Moderate',activeTab:S.catModalTab,isTabOverview:S.catModalTab==='overview',isTabBrands:S.catModalTab==='brands',isTabRegional:S.catModalTab==='regional',isTabCustomers:S.catModalTab==='customers',isTabInsights:S.catModalTab==='insights',isTabOpp:S.catModalTab==='opportunity'};})(),
       drawerTransform:S.drawerOpen?'translateX(0)':'translateX(102%)',backdropOpacity:S.drawerOpen?'1':'0',backdropPE:S.drawerOpen?'auto':'none',
