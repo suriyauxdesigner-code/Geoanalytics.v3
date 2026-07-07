@@ -121,67 +121,66 @@
             </div>
           </div>
 
-          <!-- MAP CONTAINER (height transitions expanded ↔ compact) -->
-          <div style="position:relative;overflow:hidden;transition:height 0.4s ease;height: {{ mapH }};">
-            <div id="luneMap" style="width:100%;height:100%;"></div>
+          <!-- MAP + METRICS side by side -->
+          <div style="display:flex;height:260px;">
 
-            <!-- right panel (expanded state) -->
-            <div style="position:absolute;top:14px;right:14px;z-index:600;width:268px;display:flex;flex-direction:column;gap:8px;transition:opacity 0.25s,visibility 0.25s;opacity: {{ panelOpacity }};visibility: {{ panelVisibility }};pointer-events: {{ panelPointerEvents }};">
-              <div style="background:#fff;border:1px solid #E8EBE9;border-radius:14px;box-shadow:0 4px 20px rgba(8,30,24,.12);padding:16px;">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-                  <div style="font-size:14px;font-weight:700;color:#1A1A1A;">{{ panelTitle }}</div>
-                  <div style="padding:4px 9px;border-radius:20px;background: {{ panelOppBg }};color: {{ panelOppFg }};font-size:12px;font-weight:700;">Opp {{ panelOpp }}/100</div>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
-                  <div style="background:#F5F6F5;border-radius:9px;padding:9px 11px;"><div style="font-size:10px;color:#9AA0A6;">Revenue</div><div style="font-size:14px;font-weight:700;margin-top:2px;">{{ panelRev }}</div><div style="font-size:10px;font-weight:600;color: {{ kpi.revGrowthColor }};margin-top:1px;">{{ kpi.revGrowth }}</div></div>
-                  <div style="background:#F5F6F5;border-radius:9px;padding:9px 11px;"><div style="font-size:10px;color:#9AA0A6;">Customers</div><div style="font-size:14px;font-weight:700;margin-top:2px;">{{ panelCust }}</div><div style="font-size:10px;font-weight:600;color: {{ kpi.custGrowthColor }};margin-top:1px;">{{ kpi.custGrowth }}</div></div>
-                  <div style="background:#F5F6F5;border-radius:9px;padding:9px 11px;"><div style="font-size:10px;color:#9AA0A6;">Transactions</div><div style="font-size:14px;font-weight:700;margin-top:2px;">{{ panelTxns }}</div><div style="font-size:10px;font-weight:600;color: {{ kpi.txnGrowthColor }};margin-top:1px;">{{ kpi.txnGrowth }}</div></div>
-                  <div style="background:#F5F6F5;border-radius:9px;padding:9px 11px;"><div style="font-size:10px;color:#9AA0A6;">Wallet Share</div><div style="font-size:14px;font-weight:700;margin-top:2px;color:#147A4F;">{{ panelWS }}</div></div>
-                  <div style="background:#F5F6F5;border-radius:9px;padding:9px 11px;"><div style="font-size:10px;color:#9AA0A6;">Avg Basket</div><div style="font-size:14px;font-weight:700;margin-top:2px;">{{ panelAtv }}</div></div>
-                  <div style="background:#F5F6F5;border-radius:9px;padding:9px 11px;"><div style="font-size:10px;color:#9AA0A6;">Stores</div><div style="font-size:14px;font-weight:700;margin-top:2px;">{{ panelStores }}</div></div>
-                </div>
-                <div style="margin-top:10px;padding-top:10px;border-top:1px solid #F0F1F0;font-size:11px;color:#5C6360;line-height:1.5;">{{ panelInsight }}</div>
+            <!-- MAP (70%) -->
+            <div style="flex:0 0 70%;position:relative;overflow:hidden;">
+              <div id="luneMap" style="width:100%;height:100%;"></div>
+              <!-- legend -->
+              <div style="position:absolute;bottom:12px;left:14px;z-index:600;background:#fff;border:1px solid #E8EBE9;border-radius:10px;padding:8px 11px;box-shadow:0 2px 8px rgba(0,0,0,.07);">
+                <div style="font-size:10px;font-weight:700;color:#9AA0A6;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">{{ legendTitle }}</div>
+                <div style="width:120px;height:7px;border-radius:4px;background: {{ legendGrad }};"></div>
+                <div style="display:flex;justify-content:space-between;font-size:9.5px;color:#B7BDB9;margin-top:3px;"><span>Low</span><span>High</span></div>
               </div>
-              <sc-if value="{{ isRegion }}" hint-placeholder-val="{{ false }}">
-                <div style="background:#fff;border:1px solid #E8EBE9;border-radius:14px;box-shadow:0 4px 20px rgba(8,30,24,.12);overflow:hidden;">
-                  <div onClick="{{ onToggleEmirBrands }}" style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;cursor:pointer;border-bottom:1px solid #F0F1F0;">
-                    <div style="font-size:12.5px;font-weight:700;color:#1A1A1A;">Top Brands · {{ panelTitle }}</div>
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="transform: {{ emirBrandsChevronRot }};transition:transform .2s;flex:none;"><path d="M4 6l4 4 4-4" stroke="#9AA0A6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </div>
-                  <sc-if value="{{ emirBrandsOpen }}" hint-placeholder-val="{{ true }}">
-                    <div style="padding:6px 8px;max-height:200px;overflow-y:auto;">
-                      <sc-for list="{{ topEmirBrands }}" as="b" hint-placeholder-count="5">
-                        <div onClick="{{ b.fn }}" style="display:flex;align-items:center;gap:9px;padding:7px 6px;border-radius:8px;cursor:pointer;" style-hover="background:#F5F6F5;">
-                          <div style="width:28px;height:28px;border-radius:50%;background: {{ b.color }};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:10px;flex:none;">{{ b.init }}</div>
-                          <div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ b.name }}</div><div style="font-size:10.5px;color:#9AA0A6;">{{ b.outlets }} outlets · {{ b.share }}%</div></div>
-                          <div style="font-size:12px;font-weight:700;flex:none;">{{ b.revenue }}</div>
-                        </div>
-                      </sc-for>
-                    </div>
-                  </sc-if>
+            </div>
+
+            <!-- METRICS PANEL (30%) -->
+            <div style="flex:0 0 30%;border-left:1px solid #E8EBE9;display:flex;flex-direction:column;overflow:hidden;background:#fff;">
+              <!-- panel header -->
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 14px 9px;flex:none;border-bottom:1px solid #F0F1F0;">
+                <div style="font-size:12.5px;font-weight:700;color:#1A1A1A;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ panelTitle }}</div>
+                <div style="padding:3px 8px;border-radius:20px;background: {{ panelOppBg }};color: {{ panelOppFg }};font-size:10.5px;font-weight:700;flex:none;">Opp {{ panelOpp }}/100</div>
+              </div>
+              <!-- 2-col metric grid with divider lines -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;flex:1;overflow-y:auto;">
+                <div style="padding:9px 8px 9px 14px;border-bottom:1px solid #F0F1F0;border-right:1px solid #F0F1F0;">
+                  <div style="font-size:10px;color:#9AA0A6;text-transform:uppercase;letter-spacing:.3px;">Revenue</div>
+                  <div style="font-size:13px;font-weight:700;margin-top:2px;letter-spacing:-0.2px;">{{ panelRev }}</div>
+                  <div style="font-size:10px;font-weight:600;color: {{ kpi.revGrowthColor }};margin-top:1px;">{{ kpi.revGrowth }}</div>
                 </div>
-              </sc-if>
+                <div style="padding:9px 14px 9px 8px;border-bottom:1px solid #F0F1F0;">
+                  <div style="font-size:10px;color:#9AA0A6;text-transform:uppercase;letter-spacing:.3px;">Customers</div>
+                  <div style="font-size:13px;font-weight:700;margin-top:2px;letter-spacing:-0.2px;">{{ panelCust }}</div>
+                  <div style="font-size:10px;font-weight:600;color: {{ kpi.custGrowthColor }};margin-top:1px;">{{ kpi.custGrowth }}</div>
+                </div>
+                <div style="padding:9px 8px 9px 14px;border-bottom:1px solid #F0F1F0;border-right:1px solid #F0F1F0;">
+                  <div style="font-size:10px;color:#9AA0A6;text-transform:uppercase;letter-spacing:.3px;">Transactions</div>
+                  <div style="font-size:13px;font-weight:700;margin-top:2px;letter-spacing:-0.2px;">{{ panelTxns }}</div>
+                  <div style="font-size:10px;font-weight:600;color: {{ kpi.txnGrowthColor }};margin-top:1px;">{{ kpi.txnGrowth }}</div>
+                </div>
+                <div style="padding:9px 14px 9px 8px;border-bottom:1px solid #F0F1F0;">
+                  <div style="font-size:10px;color:#9AA0A6;text-transform:uppercase;letter-spacing:.3px;">Wallet Share</div>
+                  <div style="font-size:13px;font-weight:700;margin-top:2px;color:#147A4F;">{{ panelWS }}</div>
+                </div>
+                <div style="padding:9px 8px 9px 14px;border-bottom:1px solid #F0F1F0;border-right:1px solid #F0F1F0;">
+                  <div style="font-size:10px;color:#9AA0A6;text-transform:uppercase;letter-spacing:.3px;">Avg Basket</div>
+                  <div style="font-size:13px;font-weight:700;margin-top:2px;">{{ panelAtv }}</div>
+                </div>
+                <div style="padding:9px 14px 9px 8px;border-bottom:1px solid #F0F1F0;">
+                  <div style="font-size:10px;color:#9AA0A6;text-transform:uppercase;letter-spacing:.3px;">Growth</div>
+                  <div style="font-size:13px;font-weight:700;margin-top:2px;color: {{ kpi.revGrowthColor }};">{{ kpi.revGrowth }}</div>
+                </div>
+                <div style="grid-column:1/-1;padding:9px 14px;background:#F9FAF9;">
+                  <div style="font-size:10px;color:#9AA0A6;text-transform:uppercase;letter-spacing:.3px;">Opportunity Score</div>
+                  <div style="display:flex;align-items:baseline;gap:4px;margin-top:3px;">
+                    <span style="font-size:19px;font-weight:700;letter-spacing:-0.5px;color: {{ panelOppFg }};">{{ panelOpp }}</span>
+                    <span style="font-size:11px;color:#B7BDB9;font-weight:500;">/100</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <!-- legend -->
-            <div style="position:absolute;bottom:12px;left:14px;z-index:600;background:#fff;border:1px solid #E8EBE9;border-radius:10px;padding:8px 11px;box-shadow:0 2px 8px rgba(0,0,0,.07);">
-              <div style="font-size:10px;font-weight:700;color:#9AA0A6;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">{{ legendTitle }}</div>
-              <div style="width:120px;height:7px;border-radius:4px;background: {{ legendGrad }};"></div>
-              <div style="display:flex;justify-content:space-between;font-size:9.5px;color:#B7BDB9;margin-top:3px;"><span>Low</span><span>High</span></div>
-            </div>
-          </div>
-
-          <!-- COMPACT METRICS STRIP (visible in compact mode) -->
-          <div style="overflow:hidden;transition:max-height 0.35s ease;max-height: {{ compactMetricsH }};">
-            <div style="display:flex;gap:0;border-top:1px solid #F0F1F0;">
-              <div style="flex:1;padding:9px 14px;border-right:1px solid #F0F1F0;min-width:0;"><div style="font-size:10px;color:#9AA0A6;white-space:nowrap;">Revenue</div><div style="font-size:13px;font-weight:700;margin-top:1px;">{{ panelRev }}</div><div style="font-size:10px;font-weight:600;color: {{ kpi.revGrowthColor }};">{{ kpi.revGrowth }}</div></div>
-              <div style="flex:1;padding:9px 14px;border-right:1px solid #F0F1F0;min-width:0;"><div style="font-size:10px;color:#9AA0A6;white-space:nowrap;">Customers</div><div style="font-size:13px;font-weight:700;margin-top:1px;">{{ panelCust }}</div><div style="font-size:10px;font-weight:600;color: {{ kpi.custGrowthColor }};">{{ kpi.custGrowth }}</div></div>
-              <div style="flex:1;padding:9px 14px;border-right:1px solid #F0F1F0;min-width:0;"><div style="font-size:10px;color:#9AA0A6;white-space:nowrap;">Transactions</div><div style="font-size:13px;font-weight:700;margin-top:1px;">{{ panelTxns }}</div><div style="font-size:10px;font-weight:600;color: {{ kpi.txnGrowthColor }};">{{ kpi.txnGrowth }}</div></div>
-              <div style="flex:1;padding:9px 14px;border-right:1px solid #F0F1F0;min-width:0;"><div style="font-size:10px;color:#9AA0A6;white-space:nowrap;">Wallet Share</div><div style="font-size:13px;font-weight:700;margin-top:1px;color:#147A4F;">{{ panelWS }}</div></div>
-              <div style="flex:1;padding:9px 14px;border-right:1px solid #F0F1F0;min-width:0;"><div style="font-size:10px;color:#9AA0A6;white-space:nowrap;">Avg Basket</div><div style="font-size:13px;font-weight:700;margin-top:1px;">{{ panelAtv }}</div></div>
-              <div style="flex:1;padding:9px 14px;border-right:1px solid #F0F1F0;min-width:0;"><div style="font-size:10px;color:#9AA0A6;white-space:nowrap;">Growth</div><div style="font-size:13px;font-weight:700;margin-top:1px;color: {{ kpi.revGrowthColor }};">{{ kpi.revGrowth }}</div></div>
-              <div style="flex:1;padding:9px 14px;min-width:0;"><div style="font-size:10px;color:#9AA0A6;white-space:nowrap;">Opp Score</div><div style="font-size:13px;font-weight:700;margin-top:1px;color: {{ panelOppFg }};">{{ panelOpp }}/100</div></div>
-            </div>
           </div>
 
         </div>
@@ -1181,12 +1180,6 @@ class Component extends DCLogic {
       }
     }
 
-    const mapCompact=S.mapCompact;
-    const mapH=mapCompact?'190px':'520px';
-    const panelOpacity=mapCompact?'0':'1';
-    const panelVisibility=mapCompact?'hidden':'visible';
-    const panelPointerEvents=mapCompact?'none':'auto';
-    const compactMetricsH=mapCompact?'80px':'0px';
     const panelTxns=this.num(region?region.txns:dubaiA.txns);
     const panelAtv=this.aed(region?region.atv:dubaiA.atv);
     const activeTab=S.activeTab||'regional';
@@ -1218,7 +1211,7 @@ class Component extends DCLogic {
       catFastest:[...D.categories].sort((x,y)=>y.revGrowth-x.revGrowth).slice(0,5).map(c=>({icon:c.icon,color:c.color,name:c.name,growth:this.sg(c.revGrowth),growthColor:this.gc(c.revGrowth),fn:()=>this.openCatModal(c.id)})),
       catUnderrep:D.underrep.slice(0,6).map(u=>({name:u.name,demand:''+u.demand+'% demand',opp:''+u.opp,oppColor:u.opp>=85?'#147A4F':'#C99A1E'})),
       catWallet:D.categories.slice(0,6).map(c=>({icon:c.icon,color:c.color,name:c.name,pct:c.walletShare+'%',bw:c.walletShare+'%'})),
-      mapCardDisplay:'block',mapCardMt:'0',mapH,panelOpacity,panelVisibility,panelPointerEvents,compactMetricsH,panelTxns,panelAtv,analyticsTabs,tabIsRegional,tabIsBrands,tabIsCats,tabIsBehaviour,tabIsCustomer,
+      mapCardDisplay:'block',mapCardMt:'0',panelTxns,panelAtv,analyticsTabs,tabIsRegional,tabIsBrands,tabIsCats,tabIsBehaviour,tabIsCustomer,
       aiOverview:D.aiInsights.slice(0,4).map(ins=>{const ts={positive:{bg:'#EBF5F0',fg:'#147A4F'},opportunity:{bg:'#F0EAF9',fg:'#6B3FB0'},warning:{bg:'#FBF3E3',fg:'#A3640F'},neutral:{bg:'#F3F4F3',fg:'#73787E'}}[ins.type]||{bg:'#F3F4F3',fg:'#73787E'};const sa=({'Launch Campaign':'View Opportunity Brief','Create Campaign':'Explore Opportunity','Launch Now':'View Opportunity Brief'})[ins.action]||ins.action;return{title:ins.title,typeBg:ts.bg,typeFg:ts.fg,action:sa,fn:ins.regionId?()=>this.focusRegion(ins.regionId):()=>{}};}).filter(Boolean),
       catMapLayers:[{id:'dining',label:'Dining'},{id:'grocery',label:'Grocery'},{id:'coffee',label:'Coffee'},{id:'fashion',label:'Fashion'},{id:'electronics',label:'Electronics'},{id:'beauty',label:'Beauty'},{id:'entertainment',label:'Fun'},{id:'home',label:'Home'}].map(l=>({label:l.label,color:(D.categories.find(c=>c.id===l.id)||{color:'#9AA0A6'}).color,active:S.catMapLayer===l.id,bg:S.catMapLayer===l.id?(D.categories.find(c=>c.id===l.id)||{color:'#1A1A1A'}).color:'#F3F4F3',fg:S.catMapLayer===l.id?'#fff':'#3C4440',fn:()=>this.setCatMapLayer(l.id)})),
       catLayerActive:!!S.catMapLayer,catLayerName:S.catMapLayer?(D.catById[S.catMapLayer]&&D.catById[S.catMapLayer].name)||'':'',onClearCatLayer:()=>this.setCatMapLayer(null),
